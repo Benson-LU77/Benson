@@ -3159,8 +3159,8 @@ body { overflow-x: hidden; }
 .water-hero__identity {
   display: grid;
   grid-template-columns:
-    minmax(0, 1.25fr)
-    minmax(280px, 0.75fr);
+    minmax(0, 1fr)
+    minmax(280px, 430px); /* right column = intro width, so it hugs the frame edge on wide screens */
   align-items: end;
   gap: clamp(64px, 10vw, 160px);
   padding: clamp(44px, 7vh, 80px) 0 clamp(90px, 14vh, 150px);
