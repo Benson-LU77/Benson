@@ -685,6 +685,10 @@ html {
   max-width: none;
 }
 
+/* No line that is only a character or two; headings split evenly. */
+:where(.case-section, .at-glance) :where(p, li, figcaption, figcaption span) { text-wrap: pretty; }
+:where(.site-header, .case-section) :where(h1, h2, h3, h4) { text-wrap: balance; }
+
 :where(.case-section figure img, .case-section figure video) { border-radius: var(--radius); }
 
 /* ── At a glance (case-page summary) ── */
@@ -2832,9 +2836,10 @@ body { overflow-x: hidden; }
   max-width: 680px;
   margin: 0 0 24px;
   font-family: var(--font-serif);
-  font-size: clamp(1.8rem, 3vw, 2.65rem);
+  /* a step below the 30px section heading it sits under */
+  font-size: 1.5rem;
   font-weight: 400;
-  line-height: 1.15;
+  line-height: 1.35;
 }
 
 .affinity-mapping-content > p:not(.meta-label) {
@@ -2908,7 +2913,7 @@ body { overflow-x: hidden; }
   }
 
   .affinity-mapping-content h3 {
-    font-size: clamp(1.7rem, 8vw, 2.25rem);
+    font-size: 1.3rem;
   }
 }
 
@@ -3102,8 +3107,26 @@ body { overflow-x: hidden; }
   }
 
   .page-case-wide .case-section .wrap > p,
-  .page-case-wide .contribution-note {
+  .page-case-wide .contribution-note > p:last-child {
     max-width: 816px;
+  }
+
+  /* three cases side by side; subgrid keeps Finding / Response / Result level */
+  .page-case-wide .iteration-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 40px;
+  }
+
+  .page-case-wide .iteration-item {
+    display: contents;
+  }
+
+  .page-case-wide .iteration-copy {
+    display: grid;
+    grid-row: span 8;
+    grid-template-rows: subgrid;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
   }
 
   /* one persona per row: side by side their text drops below 8px */

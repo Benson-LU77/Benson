@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://benson-lu77.github.io/Benson/assets/tata/tata-og.png">
 <meta property="og:url" content="https://benson-lu77.github.io/Benson/project-tata.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=20261225-widefig7">
+<link rel="stylesheet" href="style.css?v=20261225-casedetail1">
 <link rel="stylesheet" href="assets/tata/city/tata-city.css?v=20261225-city1">
 <link rel="modulepreload" href="assets/tata/city/tata-city.js?v=20261225-city1">
 <link rel="modulepreload" href="assets/tata/city/tata-sprites.js">
@@ -80,14 +80,13 @@
     background:#010102;
   }
 
-  /* Pixel sheets (lineup / objects) — never blur these */
+  /* Pixel sheets — the files are already enlarged by whole pixels, so plain
+     smooth downscaling keeps every stroke even; `pixelated` would drop some. */
   .tata-pixel img{
     width:100%;
     display:block;
     border-radius:var(--radius);
     background:#0b0d10;
-    image-rendering:pixelated;
-    image-rendering:crisp-edges;
   }
   .tata-pixel figcaption{ margin-top:14px; }
   /* Object sheets are wide strips; show them whole. The two sheets differ slightly
@@ -193,6 +192,7 @@
   /* CTA */
   .tata-cta{ text-align:center; }
   .tata-cta .wrap > p{ margin-left:auto; margin-right:auto; }
+  .tata-cta .wrap > p:last-child{ margin-top:24px; }
   .tata-cta__btn{
     display:inline-block;
     margin:8px 6px 0;
@@ -478,7 +478,7 @@
       字可以住在四個地方：瀏覽器裡、你挑的資料夾、Obsidian，或 iPhone 的檔案 App。電腦上讓你自己選，手機上不用選——就存在 App 自己的文件夾裡。不管住哪，字都要先過守衛才准落地；<strong>哪天多開第五個地方，照同一套規則走就行</strong>。</p>
 
     <figure class="case-image case-image--wide case-image--push tata-pixel tata-arch">
-      <img src="assets/tata/tata-architecture.png?v=2" alt="架構圖（像素風）：你寫的每晚一頁先經過站長把守的守衛（四座橋同一套規則：草稿落地、讀遠端比對、影子備份、就地寫入、寫後驗證；缺欄位拒寫、讀不到拋錯），再走四條棧道去它住的島：瀏覽器內建儲存、電腦上自選的資料夾、Obsidian 資料夾、iPhone 檔案 App" loading="lazy">
+      <img src="assets/tata/tata-architecture-4x.webp?v=3" alt="架構圖（像素風）：你寫的每晚一頁先經過站長把守的守衛（四座橋同一套規則：草稿落地、讀遠端比對、影子備份、就地寫入、寫後驗證；缺欄位拒寫、讀不到拋錯），再走四條棧道去它住的島：瀏覽器內建儲存、電腦上自選的資料夾、Obsidian 資料夾、iPhone 檔案 App" loading="lazy">
     </figure>
 
     <p class="tata-lead">像素感是畫出來的，不是套濾鏡</p>
@@ -630,6 +630,7 @@
 
 <button class="back-to-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
+<script src="text-tail.js?v=20261225c"></script>
 <script src="back-to-top.js?v=20260714-project-footer1"></script>
 <script src="case-toc.js?v=20260714f"></script>
 <script src="nav.js?v=20260717c"></script>
