@@ -16,6 +16,11 @@
 <meta property="og:url" content="https://benson-lu77.github.io/Benson/project-tata.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css?v=20261225-backdrop1">
+<link rel="stylesheet" href="assets/tata/city/tata-city.css?v=20261225-city1">
+<link rel="modulepreload" href="assets/tata/city/tata-city.js?v=20261225-city1">
+<link rel="modulepreload" href="assets/tata/city/tata-sprites.js">
+<link rel="modulepreload" href="assets/tata/city/vendor/three.module.min.js">
+<link rel="modulepreload" href="assets/tata/city/vendor/three.core.min.js">
 <style>
   /* Section rhythm: give each section more air and a firmer title hierarchy */
   .case-section{ padding:76px 0; }
@@ -269,10 +274,15 @@
 <!-- Hero -->
 <section class="project-hero">
   <div class="project-hero__inner">
-    <img
-      src="assets/tata/tata-hero.png"
-      alt="Tata 夜城遠景：黑白像素的等距城市浮在星空之中，一個琥珀色的小人站在島上的街道"
-    >
+    <!-- 可互動的像素城；沒有 JS 或 WebGL 時就是這張圖 -->
+    <div class="tata-live" data-tata-live>
+      <div class="tata-live__stage" data-tata-stage>
+        <img
+          src="assets/tata/tata-hero.png"
+          alt="Tata 夜城遠景：黑白像素的等距城市浮在星空之中，一個琥珀色的小人站在島上的街道"
+        >
+      </div>
+    </div>
   </div>
 </section>
 
@@ -626,5 +636,6 @@
 <script src="back-to-top.js?v=20260714-project-footer1"></script>
 <script src="case-toc.js?v=20260714f"></script>
 <script src="nav.js?v=20260717c"></script>
+<script type="module" src="assets/tata/city/tata-city.js?v=20261225-city1"></script>
 </body>
 </html>

@@ -1,0 +1,346 @@
+/* Tata 像素城：project-tata.html 的主圖
+   沒有 JS 或 WebGL 時，這裡只會剩原本那張圖，版面與正式頁相同。 */
+
+/* Tata 原作的字：整座城只用一種聲音說話（俐方體 11，授權見 vendor/Cubic_11-LICENSE.txt）。
+   這套字畫在 12px 的格子上，所以字級只用 12、18（3 倍螢幕的手機用 16），邊緣才會是整顆像素。 */
+@font-face {
+  font-family: "Cubic 11";
+  src: url("vendor/Cubic_11.woff2") format("woff2");
+  font-display: swap;
+}
+
+.tata-live {
+  --tata-ink: #06070a;
+  --tata-line: #2a2e36;
+  --tata-mid: #4a4f59;
+  --tata-dim: #8b9099;
+  --tata-text: #c9ccd2;
+  --tata-white: #f2f3f5;
+  --tata-amber: #e8b464;
+  --tata-px: "Cubic 11", ui-monospace, "SF Mono", Menlo, "PingFang TC", "Noto Sans TC", monospace;
+  background: var(--tata-ink);
+  color: var(--tata-text);
+  font-synthesis: none;
+}
+
+.tata-live__stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--tata-ink);
+}
+
+/* 原本的主圖：當作載入中與備援畫面 */
+.tata-live .tata-live__stage > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: 76% center;
+  transition: opacity 0.5s ease;
+}
+/* 淡出後才真的隱藏；退回備援時則立刻可見、再淡入 */
+.tata-live.is-live .tata-live__stage > img {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+}
+
+.tata-live__canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+  cursor: grab;
+  touch-action: pan-y;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.tata-live.is-live .tata-live__canvas {
+  opacity: 1;
+}
+.tata-live.is-dragging .tata-live__canvas {
+  cursor: grabbing !important;
+}
+.tata-live__canvas:focus-visible {
+  outline: 2px solid var(--tata-amber);
+  outline-offset: -4px;
+}
+
+.tata-live__tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: max-content;
+  max-width: 240px;
+  padding: 5px 9px 5px 10px;
+  border: 1px solid var(--tata-line);
+  background: #0d0f13;
+  color: var(--tata-white);
+  font: 400 12px/18px var(--tata-px);
+  letter-spacing: 1px;
+  text-align: center;
+  white-space: pre-line;
+  pointer-events: none;
+}
+
+.tata-live__turn {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 6px;
+}
+.tata-live__turn-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--tata-line);
+  border-radius: 0;
+  background: rgba(13, 15, 19, 0.94);
+  color: var(--tata-text);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.tata-live__turn-btn[hidden] {
+  display: none;
+}
+.tata-live__turn-btn[aria-disabled="true"] {
+  color: var(--tata-mid);
+  cursor: default;
+}
+.tata-live__turn-btn:not([aria-disabled="true"]):hover {
+  border-color: var(--tata-dim);
+  color: var(--tata-white);
+}
+.tata-live__turn-btn:focus-visible,
+.tata-live__clear:focus-visible {
+  outline: 2px solid var(--tata-amber);
+  outline-offset: 2px;
+}
+
+/* 今晚的一頁
+   一條安靜的狀態列：標籤、寫下的字、讀數都是 12px 像素字，靠顏色分主從。
+   寫下的字由 JS 決定（--tata-type）：一般 12px，城市像素放大到 2 CSS px 的寬螢幕 18px，觸控裝置 16–18px。 */
+.tata-live__page {
+  --tata-type: 12px;
+  --tata-row: calc(var(--tata-type) * 1.5); /* 輸入那一行的高度，標籤與讀數對齊它 */
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: 24px;
+  align-items: start;
+  margin: 0;
+  padding: 16px 22px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  background: linear-gradient(180deg, #0c0e13, #07080b);
+  cursor: text;
+}
+.tata-live__label,
+.tata-live__count {
+  height: var(--tata-row);
+  font: 400 12px / var(--tata-row) var(--tata-px);
+  color: var(--tata-dim);
+  white-space: nowrap;
+}
+/* 琥珀色只留給「你寫的東西」：游標、寫下的字、亮起的樓層，標籤不搶 */
+.tata-live__label {
+  letter-spacing: 2px;
+  cursor: text;
+  transition: color 0.2s ease;
+}
+.tata-live__page:focus-within .tata-live__label {
+  color: var(--tata-white);
+}
+
+.tata-live__field {
+  position: relative;
+  min-width: 0;
+  cursor: text;
+}
+.tata-live .tata-live__input {
+  display: block;
+  width: 100%;
+  height: var(--tata-row);
+  margin: 0;
+  padding: 0 40px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--tata-amber);
+  caret-color: var(--tata-amber);
+  font: 400 var(--tata-type) / var(--tata-row) var(--tata-px);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.tata-live__input::placeholder {
+  color: transparent;
+}
+.tata-live__input::selection {
+  background: rgba(232, 180, 100, 0.28);
+}
+
+/* 空白時的提示：游標在前，提示字在後；聚焦後游標交給瀏覽器自己的 */
+.tata-live__ghost {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  height: var(--tata-row);
+  overflow: hidden;
+  color: #787d87; /* 字小了，提示字要亮一點才讀得到（對底板約 4.7:1） */
+  font: 400 var(--tata-type) / var(--tata-row) var(--tata-px);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tata-live__input:not(:placeholder-shown) ~ .tata-live__ghost {
+  display: none;
+}
+.tata-live__caret {
+  flex: none;
+  width: calc(var(--tata-type) / 2);
+  height: calc(var(--tata-type) * 11 / 12);
+  background: var(--tata-amber);
+  animation: tata-caret 1.1s steps(1, end) infinite;
+}
+.tata-live__field:focus-within .tata-live__caret {
+  visibility: hidden;
+  animation: none;
+}
+@keyframes tata-caret {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* 樓層尺：取代一般表單的底線，一格一層樓 */
+.tata-live__rule {
+  display: flex;
+  gap: 2px;
+  height: 2px;
+  margin-top: 8px;
+  pointer-events: none;
+}
+.tata-live__rule i {
+  flex: 1;
+  background: var(--tata-line);
+  transition: background-color 0.2s ease;
+}
+.tata-live__field:focus-within .tata-live__rule i {
+  background: var(--tata-mid);
+}
+.tata-live .tata-live__rule i.is-on {
+  background: var(--tata-amber);
+}
+
+/* 清空：那一行變矮了，按鈕上下各多 8px 才好點 */
+.tata-live__clear {
+  position: absolute;
+  right: 0;
+  top: -8px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: calc(var(--tata-row) + 16px);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--tata-dim);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.tata-live__clear:hover {
+  color: var(--tata-white);
+}
+.tata-live__clear[hidden] {
+  display: none;
+}
+
+.tata-live__count {
+  min-width: 126px;
+  letter-spacing: 1px;
+  text-align: right;
+}
+.tata-live__count b {
+  font-weight: 400;
+  color: var(--tata-white);
+}
+.tata-live__count.is-empty b {
+  color: inherit;
+}
+
+@media (pointer: coarse) {
+  .tata-live__zoom-btn {
+    display: none; /* 觸控裝置直接雙指開合 */
+  }
+  .tata-live__turn-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .tata-live__clear {
+    right: -10px;
+    top: calc((var(--tata-row) - 44px) / 2);
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  .tata-live__stage {
+    aspect-ratio: 1 / 1;
+  }
+  /* 手機：標籤與讀數一列，輸入自己一列；觸控裝置的字不低於 16px（iOS 才不會自動放大） */
+  .tata-live__page {
+    --tata-type: 16px;
+    --tata-row: 32px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 4px;
+    padding: 10px 16px 16px;
+  }
+  .tata-live__label,
+  .tata-live__count {
+    height: 24px;
+    line-height: 24px;
+  }
+  .tata-live__label {
+    grid-area: 1 / 1;
+  }
+  .tata-live__count {
+    grid-area: 1 / 2;
+    min-width: 0;
+  }
+  .tata-live__field {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tata-live .tata-live__stage > img,
+  .tata-live__canvas,
+  .tata-live__label,
+  .tata-live__rule i {
+    transition: none;
+  }
+  .tata-live__caret {
+    animation: none;
+  }
+}
