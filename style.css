@@ -4260,3 +4260,42 @@ html.footer-in-view .case-toc-widget.is-ready {
     row-gap: 32px;
   }
 }
+
+/* ── Case pages: label and sub-heading sizes ──
+   `.case-section p` outranks a lone class, so without the longer selectors these
+   all fall back to the 15.5px body size. */
+.page-case-wide .case-section :is(.meta-label, .iteration-label) {
+  font-size: 12px;
+}
+
+.page-case-wide .case-section .meta-label {
+  color: var(--clay);
+}
+
+.page-case-wide .case-section :is(.melu-steps-lead, .tata-lead) {
+  font-size: 18px;
+}
+
+.page-case-wide .case-section .iteration-number {
+  font-size: 32px;
+  opacity: 0.55;
+}
+
+/* ── Case pages: blocks settle in as they are reached (case-reveal.js) ──
+   Same distance and pace as the About entries. The classes are only ever set by
+   the script and are removed again once a block has arrived. */
+.is-waiting {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.is-arriving {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+@media print {
+  .is-waiting {
+    opacity: 1;
+    transform: none;
+  }
+}
