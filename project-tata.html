@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://benson-lu77.github.io/Benson/assets/tata/tata-og.png">
 <meta property="og:url" content="https://benson-lu77.github.io/Benson/project-tata.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=20261226-motion1">
+<link rel="stylesheet" href="style.css?v=20261226-cover1">
 <link rel="stylesheet" href="assets/tata/city/tata-city.css?v=20261225-city1">
 <link rel="modulepreload" href="assets/tata/city/tata-city.js?v=20261225-city1">
 <link rel="modulepreload" href="assets/tata/city/tata-sprites.js">
@@ -211,7 +211,18 @@
     border:1px solid rgba(37,37,34,0.28);
   }
   .tata-cta__btn:hover{ transform:translateY(-2px); opacity:.92; }
+
+  /* takes part in the cover transition from the Projects list (cover-transition.js) */
+  @media (prefers-reduced-motion:no-preference){
+    @view-transition{ navigation:auto; }
+  }
+  /* the list and the cover are two crops of one picture, 14px apart (of 1000 high):
+     shift both by that much, so they lie exactly on top of each other */
+  ::view-transition-old(project-cover), ::view-transition-new(project-cover){ object-position:-7.865% center; }
 </style>
+<!-- do not paint before the cover is in place -->
+<link rel="expect" href="#cover" blocking="render">
+<script src="cover-transition.js?v=20261226b"></script>
 </head>
 <body class="page-case-wide">
 
@@ -269,7 +280,7 @@
 </header>
 
 <!-- Hero -->
-<section class="project-hero">
+<section class="project-hero" id="cover">
   <div class="project-hero__inner">
     <!-- 可互動的像素城；沒有 JS 或 WebGL 時就是這張圖 -->
     <div class="tata-live" data-tata-live>
@@ -636,6 +647,12 @@
 <script src="back-to-top.js?v=20260714-project-footer1"></script>
 <script src="case-toc.js?v=20260714f"></script>
 <script src="nav.js?v=20260717c"></script>
-<script type="module" src="assets/tata/city/tata-city.js?v=20261225-city1"></script>
+<!-- the city starts once the cover has arrived, so that it does not hold up the move -->
+<link rel="modulepreload" href="assets/tata/city/tata-city.js?v=20261225-city1">
+<link rel="modulepreload" href="assets/tata/city/vendor/three.module.min.js">
+<script type="module">
+  await window.coverArrived;
+  import('./assets/tata/city/tata-city.js?v=20261225-city1');
+</script>
 </body>
 </html>

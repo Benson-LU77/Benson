@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@300;400;500&family=Noto+Serif+TC:wght@500&display=swap" rel="stylesheet">
 <meta name="description" content="The Enigma of Bamboo Fox — an interactive narrative experience structured, designed, and prototyped in Figma.">
 <link rel="icon" type="image/png" href="assets/logo/hongqi-h-logo-192.png">
-<link rel="stylesheet" href="style.css?v=20261226-motion1">
+<link rel="stylesheet" href="style.css?v=20261226-cover1">
 <style>
   /* Section rhythm: give each section more air and a firmer title hierarchy */
   .case-section{ padding:76px 0; }
@@ -27,7 +27,15 @@
   @media (max-width:700px){
     .case-section{ padding:56px 0; }
   }
+
+  /* takes part in the cover transition from the Projects list (cover-transition.js) */
+  @media (prefers-reduced-motion:no-preference){
+    @view-transition{ navigation:auto; }
+  }
 </style>
+<!-- do not paint before the cover is in place -->
+<link rel="expect" href="#cover" blocking="render">
+<script src="cover-transition.js?v=20261226b"></script>
 </head>
 <body class="page-case-wide">
 
@@ -85,7 +93,7 @@
 </header>
 
 <!-- Hero -->
-<section class="project-hero enigma-hero">
+<section class="project-hero enigma-hero" id="cover">
   <div class="project-hero__inner">
     <img
       src="assets/enigma/cover-fox-forest.webp"

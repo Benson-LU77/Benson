@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <meta name="description" content="Selected projects in user research, product evaluation, conversational AI, and interactive storytelling.">
 <link rel="icon" type="image/png" href="assets/logo/hongqi-h-logo-192.png">
-<link rel="stylesheet" href="style.css?v=20261226-motion1">
+<link rel="stylesheet" href="style.css?v=20261226-cover1">
 <style>
   /* ── Projects index (hover washes the page in the cover's colours) ── */
   .proj-bg{
@@ -148,7 +148,13 @@
     .proj-cat{ grid-column:2; }
     .proj-date{ display:none; }
   }
+
+  /* the small cover travels to the project page (cover-transition.js) */
+  @media (prefers-reduced-motion:no-preference){
+    @view-transition{ navigation:auto; }
+  }
 </style>
+<script src="cover-transition.js?v=20261226b"></script>
 </head>
 <body class="page-quiet">
 
@@ -209,7 +215,7 @@
       </li>
 
       <li>
-        <a href="project-melu.html" class="proj-row" data-cover="assets/melu/melu-cover-icon.svg" data-tint="#8fc9a6">
+        <a href="project-melu.html" class="proj-row" data-cover="assets/melu/melu-cover-icon.svg" data-hero="assets/melu/melu-hero-night.webp?v=20261225" data-tint="#8fc9a6">
           <span class="proj-num">02</span>
           <span class="proj-title">MELU — AI Forest Radio Companion</span>
           <span class="proj-cat">AI Interaction</span>
@@ -236,7 +242,7 @@
       </li>
 
       <li>
-        <a href="project-enigma.html" class="proj-row" data-cover="assets/enigma/cover-fox-forest.jpg" data-tint="#a9b3a6">
+        <a href="project-enigma.html" class="proj-row" data-cover="assets/enigma/cover-fox-forest.jpg" data-hero="assets/enigma/cover-fox-forest.webp" data-tint="#a9b3a6">
           <span class="proj-num">05</span>
           <span class="proj-title">The Enigma of Bamboo Fox</span>
           <span class="proj-cat">Interactive Narrative</span>

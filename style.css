@@ -4481,3 +4481,63 @@ html.footer-in-view .case-toc-widget.is-ready {
 .zoom.is-near .zoom__plus {
   transform: scaleY(0);
 }
+
+/* ── Case pages: arriving from the Projects list (cover-transition.js) ──
+   The small cover in the list grows into the cover here. Which pages take part
+   is decided by @view-transition in the pages themselves. */
+.cover-carried .project-hero__inner,
+.cover-carried .project-hero__inner > img {
+  animation: none !important;
+}
+
+/* The page underneath: the list clears off the top of the new page, and the new
+   heading waits until it has, so the two are never read through each other. */
+::view-transition-group(root) {
+  animation-duration: 0.32s;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+  animation: cover-leave 0.32s ease-out both;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.cover-carried .site-header .wrap > * {
+  animation: cover-develop 0.5s 0.26s ease-out both;
+}
+
+/* The cover: the same picture on both sides, wide in the list and cropped to
+   16:10 here. Both are scaled by height, so they lie exactly on top of each
+   other all the way. The old one stays underneath until the new one has
+   painted, so it never thins out. */
+::view-transition-group(project-cover) {
+  animation-duration: 0.72s;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+::view-transition-old(project-cover),
+::view-transition-new(project-cover) {
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(project-cover) {
+  object-fit: cover;
+  animation: none;
+}
+
+::view-transition-new(project-cover) {
+  object-fit: contain;
+  animation: cover-develop 0.24s ease-out both;
+}
+
+@keyframes cover-leave {
+  to { opacity: 0; }
+}
