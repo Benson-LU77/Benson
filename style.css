@@ -3078,6 +3078,41 @@ body { overflow-x: hidden; }
 
 /* Nav wrap matches hero frame padding so logo/links align with h1 / BASED IN TAIWAN */
 
+/* ── Inner pages: a still, faint echo of the home backdrop ──
+   Same light field as backdrop.js, baked to a small image. It sits behind the
+   opening screen only, scrolls away with it, and fades out before the body copy.
+   Sized to the viewport so it can never make a short page scroll. */
+body:not(.page-home)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  height: 100vh;
+  height: 100svh;
+  max-height: 1100px;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .18 0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)' opacity='.22'/%3E%3C/svg%3E") 0 0 / 200px 200px,
+    url("assets/backdrop/inner-light.webp?v=2") 50% 0 / 100% 100% no-repeat;
+  opacity: var(--inner-light, 0.16);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 34%, transparent 96%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 34%, transparent 96%);
+}
+
+/* a11y: small text now sits on that shade, so both tints go one step darker */
+body:not(.page-home) {
+  --olive: #535A4D;
+  --clay: #834F3B;
+  --text-muted: var(--olive);
+}
+
+/* About, Contact and Projects have no cover to compete with, so a little more */
+body.page-quiet {
+  --inner-light: 0.26;
+}
+
 /* ── Section z-index stacking over canvas ── */
 .site-nav,
 .water-hero,
