@@ -3033,6 +3033,19 @@ body { overflow-x: hidden; }
   opacity: 0.92;
 }
 
+/* 精細背景（backdrop.js）：WebGL 可用時蓋在上面，取代原本的 2D canvas */
+#siteBackdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.has-fine-backdrop #siteWaterCanvas {
+  visibility: hidden;
+}
+
 @keyframes waterLayerEnter {
   from {
     opacity: 0.34;

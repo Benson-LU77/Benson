@@ -9,6 +9,11 @@
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
+  // 精細背景（backdrop.js）啟用時，這張 canvas 會被隱藏，就不需要再畫它
+  function fineBackdropActive() {
+    return document.documentElement.classList.contains("has-fine-backdrop");
+  }
+
   let W = 0, H = 0, dpr = 1, frameId = null, startedAt = null, lastRenderAt = 0;
   const motion = {
     pointerTargetX: 0,
@@ -151,6 +156,10 @@
 
   // ── Render loop ───────────────────────────────────
   function render(now) {
+    if (fineBackdropActive()) {
+      frameId = null;
+      return;
+    }
     if (lastRenderAt && now - lastRenderAt < 32) {
       frameId = requestAnimationFrame(render);
       return;
@@ -267,6 +276,11 @@
   });
   window.addEventListener("pagehide", function () {
     if (frameId) { cancelAnimationFrame(frameId); frameId = null; }
+  });
+  // 精細背景中途失效時（例如顯示卡資源被收回），改回這個背景
+  window.addEventListener("backdrop:fallback", function () {
+    if (reduceMotion) drawBlobs(0, 1);
+    else if (!frameId) frameId = requestAnimationFrame(render);
   });
 
   // ── Project panel: tracking media + accordion ────
