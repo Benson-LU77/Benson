@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <meta name="description" content="Selected projects in user research, product evaluation, conversational AI, and interactive storytelling.">
 <link rel="icon" type="image/png" href="assets/logo/hongqi-h-logo-192.png">
-<link rel="stylesheet" href="style.css?v=20261225-casedetail1">
+<link rel="stylesheet" href="style.css?v=20261225-edges1">
 <style>
   /* ── Projects index (hover washes the page in the cover's colours) ── */
   .proj-bg{
@@ -122,6 +122,15 @@
       --lean:max(4.5vw - 18px, min((100vw - 880px) / 2, 100vw - 896px - var(--peek)));
       margin-left:var(--lean);
       max-width:min(880px, 100vw - var(--lean) - var(--peek) - 16px);
+    }
+  }
+  /* wide enough for the shared column: start on the same left edge as the other pages */
+  @media (hover:hover) and (pointer:fine) and (min-width:1100px){
+    .page-quiet .site-header .wrap, .page-quiet .work .wrap{
+      --peek:clamp(180px,24vw - 36px,400px);
+      --lean:calc((100% - var(--column)) / 2 - 32px);
+      margin-left:var(--lean);
+      max-width:min(880px, 100% - var(--lean) - var(--peek) - 16px);
     }
   }
   @media (hover:hover) and (pointer:fine) and (min-width:960px) and (max-width:1199px){

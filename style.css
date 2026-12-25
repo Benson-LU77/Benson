@@ -3106,6 +3106,19 @@ body { overflow-x: hidden; }
     max-width: var(--column);
   }
 
+  /* About, Contact and Projects start on the same left edge as the case pages */
+  .page-quiet {
+    --column: min(1000px, 100vw - 200px);
+  }
+
+  .page-quiet .site-header .wrap,
+  .page-quiet .resume-section .wrap,
+  .page-quiet .about-next .wrap,
+  .page-quiet .contact-layout,
+  .page-quiet .work .wrap {
+    max-width: calc(var(--column) + 64px);
+  }
+
   .page-case-wide .case-section .wrap > p,
   .page-case-wide .contribution-note > p:last-child {
     max-width: 816px;
