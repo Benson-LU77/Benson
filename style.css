@@ -3156,12 +3156,6 @@ body { overflow-x: hidden; }
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
   }
 
-  /* the first rule would sit right under the intro paragraph */
-  .page-case-wide .finding-row:first-child {
-    padding-top: 40px;
-    border-top: 0;
-  }
-
   .page-case-wide .prototype-grid img {
     max-width: none;
   }
@@ -4032,5 +4026,237 @@ html.footer-in-view .case-toc-widget.is-ready {
 
   .project-index__viewall {
     text-align: left;
+  }
+}
+
+/* ── Case pages on phones: pictures that filled a whole screen each sit two to a row ──
+   Only the arrangement changes. */
+@media (max-width: 700px) {
+  .research-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .research-stats > div {
+    padding: 18px 16px;
+  }
+
+  /* labels wrap to one or two lines: keep the numbers of a row level */
+  .research-stats span:first-child + strong {
+    margin-top: auto;
+  }
+
+  .character-grid,
+  .battle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 20px;
+  }
+
+  .character-card img {
+    margin-bottom: 16px;
+  }
+
+  .character-card .meta-label {
+    font-size: 0.75rem;
+  }
+
+  .character-card h3 {
+    margin: 4px 0 8px;
+  }
+
+  .character-card p:last-child {
+    font-size: 0.9rem;
+  }
+
+  .battle-card figcaption {
+    margin-top: 14px;
+  }
+
+  .battle-number {
+    margin-bottom: 0;
+  }
+
+  .battle-card figcaption p {
+    margin-top: 0;
+  }
+
+  /* a tall screen beside its own caption, the same width as a two-up picture */
+  .prototype-grid figure,
+  .mobile-screen:last-child {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: center;
+  }
+
+  .prototype-grid figcaption,
+  .mobile-screen:last-child figcaption {
+    margin-top: 0;
+  }
+
+  .prototype-grid {
+    gap: 32px;
+  }
+
+  .mobile-screen-showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 20px;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+
+  .mobile-screen {
+    width: auto;
+    margin: 0;
+  }
+
+  .mobile-screen:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .mobile-screen img {
+    box-shadow:
+      0 12px 32px rgba(0, 48, 128, 0.12),
+      0 4px 12px rgba(37, 37, 37, 0.08);
+  }
+
+  .mobile-screen figcaption {
+    margin-top: 14px;
+  }
+
+  /* half-width captions are too narrow for text-tail.js to hold six characters together */
+  :is(.character-card, .battle-card, .mobile-screen, .melu-phones, .tata-phones, .prototype-grid) text-tail {
+    white-space: normal !important;
+  }
+}
+
+/* ── Case pages: one spacing scale and one hairline rule ──
+   Every gap between the blocks of a section reads from these three values, so
+   the five pages stay in step. Notes that belong to the block above them
+   (.case-resource-link, .result-note, …) keep their own smaller gap. */
+.page-case-wide {
+  --section-pad: 76px;
+  --block-gap: 48px;
+  --subhead-gap: 64px;
+  --row-gap: 28px;
+}
+
+@media (max-width: 700px) {
+  .page-case-wide {
+    --section-pad: 44px;
+    --block-gap: 32px;
+    --subhead-gap: 44px;
+    --row-gap: 22px;
+  }
+}
+
+.page-case-wide .case-section {
+  padding-top: var(--section-pad);
+  padding-bottom: var(--section-pad);
+}
+
+.page-case-wide .case-section > .wrap > :is(div, figure):not(:first-child, .case-label + *, .case-resource-link, .role-state-grid),
+.page-case-wide .case-section > .wrap > :is(.research-methods-label, .cuq-context, .tata-iter + p) {
+  margin-top: var(--block-gap);
+}
+
+.page-case-wide .case-section > .wrap > :is(.case-image--spaced, .persona-grid, .research-stats, .result-stats, .cuq-context):not(:last-child) {
+  margin-bottom: var(--block-gap);
+}
+
+/* a sub-heading opens a new topic, so it stands a step further off */
+.page-case-wide .case-section > .wrap > :is(.melu-steps-lead, .tata-lead) {
+  margin-top: var(--subhead-gap);
+}
+
+/* Hairlines: one between sections, one between the rows of a list, all the same
+   shade. None above a first row, where the space already does the separating. */
+.page-case-wide .at-glance {
+  border-top-color: var(--line);
+  border-bottom: 0;
+}
+
+.page-case-wide .project-nav-footer,
+.page-case-wide .project-nav-link--next {
+  border-top-color: var(--line);
+}
+
+.page-case-wide .case-section :is(.meta-grid, .outcome-grid) {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.page-case-wide .contribution-note {
+  padding-top: var(--row-gap);
+}
+
+/* Each item carries its line on top. Pulling the items up by that much and
+   clipping the grid hides the first row's lines at any number of columns. */
+.page-case-wide :is(.challenge-grid, .research-question-grid, .interaction-loop, .development-stages, .limitation-list, .evaluation-paths, .test-process) {
+  row-gap: calc(var(--row-gap) * 2 + 1px) !important;
+  clip-path: inset(0 -1px);
+}
+
+.page-case-wide :is(.challenge-grid, .research-question-grid, .interaction-loop, .development-stages, .limitation-list, .evaluation-paths, .test-process) > article {
+  margin-top: calc(var(--row-gap) * -1 - 1px);
+  padding-top: var(--row-gap);
+}
+
+/* stacked rows: the outer lines go, the ones between stay */
+.page-case-wide .affinity-analysis-steps {
+  border-top: 0;
+}
+
+.page-case-wide :is(.affinity-analysis-steps > article, .experience-concept-copy > article, .melu-iter__row, .tata-iter__row):first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.page-case-wide :is(.affinity-analysis-steps > article, .melu-iter__row, .tata-iter__row):last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.page-case-wide .finding-row:first-child {
+  padding-top: var(--block-gap);
+  border-top: 0;
+}
+
+.page-case-wide .finding-row:last-child {
+  padding-bottom: 0;
+}
+
+@media (min-width: 1100px) {
+  .page-case-wide .iteration-copy {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .page-case-wide .finding-row {
+    gap: 24px;
+    padding-top: var(--block-gap);
+    padding-bottom: var(--block-gap);
+  }
+
+  .page-case-wide .finding-row:last-child {
+    padding-bottom: 0;
+  }
+
+  .page-case-wide .case-resource-link {
+    margin-top: 20px;
+  }
+
+  .page-case-wide .iteration-list {
+    gap: 48px;
+  }
+
+  .page-case-wide .persona-grid {
+    gap: 40px;
+  }
+
+  .page-case-wide :is(.character-grid, .battle-grid, .mobile-screen-showcase) {
+    row-gap: 32px;
   }
 }
