@@ -3078,6 +3078,64 @@ body { overflow-x: hidden; }
 
 /* Nav wrap matches hero frame padding so logo/links align with h1 / BASED IN TAIWAN */
 
+/* ── Case pages with small-print figures: one wide column, one edge ──
+   Tables, maps and personas carry small text, so on wide screens these pages use
+   a wider column. Cover, headings, copy and figures all share its two edges;
+   only running text keeps its old line length. The 100px left on each side keeps
+   clear of the floating contents and back-to-top buttons. Below 1100px
+   everything stays as it was. */
+@media (min-width: 1100px) {
+  .page-case-wide {
+    --column: min(1000px, 100vw - 200px);
+  }
+
+  .page-case-wide .site-header .wrap,
+  .page-case-wide .at-glance .wrap,
+  .page-case-wide .case-section .wrap,
+  .page-case-wide .project-nav-footer .wrap,
+  .page-case-wide .finding-list {
+    max-width: calc(var(--column) + 64px);
+  }
+
+  .page-case-wide .project-hero__inner {
+    max-width: var(--column);
+  }
+
+  .page-case-wide .case-section .wrap > p,
+  .page-case-wide .contribution-note {
+    max-width: 816px;
+  }
+
+  /* one persona per row: side by side their text drops below 8px */
+  .page-case-wide .persona-grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .page-case-wide .finding-row {
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  }
+
+  .page-case-wide .finding-row--reverse {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+  }
+
+  /* the first rule would sit right under the intro paragraph */
+  .page-case-wide .finding-row:first-child {
+    padding-top: 40px;
+    border-top: 0;
+  }
+
+  .page-case-wide .prototype-grid img {
+    max-width: none;
+  }
+
+  .page-case-wide .solution-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px 40px;
+  }
+}
+
 /* ── Inner pages: a still, faint echo of the home backdrop ──
    Same light field as backdrop.js, baked to a small image. It sits behind the
    opening screen only, scrolls away with it, and fades out before the body copy.
