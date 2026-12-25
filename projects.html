@@ -11,15 +11,39 @@
 <link rel="icon" type="image/png" href="assets/logo/hongqi-h-logo-192.png">
 <link rel="stylesheet" href="style.css?v=20261225-foundation3">
 <style>
-  /* ── Projects index (hover reveals a full-bleed cover) ── */
+  /* ── Projects index (hover washes the page in the cover's colours) ── */
   .proj-bg{
-    position:fixed; inset:0; z-index:0;
+    /* oversized so the blur never shows a pale edge */
+    position:fixed; inset:-180px; z-index:0;
     background-size:cover; background-position:center;
+    filter:blur(72px) saturate(1.3);
     opacity:0; transition:opacity .45s ease;
     pointer-events:none;
   }
-  .proj-bg::after{ content:""; position:absolute; inset:0; background:rgba(18,20,18,0.46); }
+  /* multiply keeps the cover's hue while pulling light covers down for white text */
+  .proj-bg::after{
+    content:""; position:absolute; inset:0;
+    background:var(--cover-tint, #8f948f); mix-blend-mode:multiply;
+  }
   body.proj-active .proj-bg{ opacity:1; }
+
+  /* the sharp cover sits in the margin beside the list, level with the hovered row */
+  .proj-peek{
+    position:fixed; z-index:1; top:0; left:0;
+    aspect-ratio:16/9; overflow:hidden; border-radius:var(--radius);
+    box-shadow:0 18px 48px rgba(0,0,0,0.28);
+    opacity:0; pointer-events:none;
+    transition:opacity .35s ease, transform .5s cubic-bezier(.22,.8,.3,1);
+  }
+  .proj-peek img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    opacity:0; transition:opacity .35s ease;
+  }
+  .proj-peek img.is-on{ opacity:1; }
+  body.proj-active .proj-peek.has-room{ opacity:1; }
+  @media (prefers-reduced-motion:reduce){
+    .proj-peek, .proj-peek img, .proj-bg{ transition:none; }
+  }
 
   /* keep page content above the background layer */
   .site-header, .work{ position:relative; z-index:1; }
@@ -64,10 +88,10 @@
   body.proj-active .proj-row{ color:#fff; }
   body.proj-active .proj-num,
   body.proj-active .proj-cat,
-  body.proj-active .proj-date{ color:rgba(255,255,255,0.72); }
+  body.proj-active .proj-date{ color:rgba(255,255,255,0.88); }
   body.proj-active .proj-index{ border-color:rgba(255,255,255,0.28); }
   body.proj-active .proj-row{ border-color:rgba(255,255,255,0.28); }
-  body.proj-active .proj-row:not(:hover){ opacity:.5; }
+  body.proj-active .proj-row:not(:hover){ opacity:.72; }
   .proj-row:hover{ padding-left:14px; }
 
   /* lift nav + header text over the image */
@@ -91,13 +115,29 @@
   body.proj-active .footer-note{ color:#fff; }
   body.proj-active .footer-getintouch__email::after{ background:#fff; }
 
+  /* with a mouse, the list leans left just enough to leave the cover a place of its own */
+  @media (hover:hover) and (pointer:fine) and (min-width:721px){
+    .site-header .wrap, .work .wrap{
+      --peek:clamp(180px,24vw,400px);
+      --lean:max(4.5vw - 18px, min((100vw - 880px) / 2, 100vw - 896px - var(--peek)));
+      margin-left:var(--lean);
+      max-width:min(880px, 100vw - var(--lean) - var(--peek) - 16px);
+    }
+  }
+  @media (hover:hover) and (pointer:fine) and (min-width:960px) and (max-width:1199px){
+    .proj-row{ grid-template-columns:40px minmax(0,1fr) 182px 124px; gap:14px; }
+  }
+  @media (hover:hover) and (pointer:fine) and (min-width:721px) and (max-width:959px){
+    .proj-row{ grid-template-columns:38px minmax(0,1fr) 124px; gap:6px 12px; padding:22px 6px; }
+    .proj-cat{ grid-area:2 / 2; }
+    .proj-date{ grid-area:1 / 3; }
+  }
+
   @media (max-width:720px){
     .proj-row{ grid-template-columns:38px 1fr; row-gap:6px; column-gap:16px; padding:22px 2px; }
     .proj-title{ grid-column:2; }
     .proj-cat{ grid-column:2; }
     .proj-date{ display:none; }
-    /* on touch, don't rely on hover reveal */
-    .proj-bg::after{ background:rgba(18,20,18,0.4); }
   }
 </style>
 </head>
@@ -106,6 +146,7 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 
 <div class="proj-bg" aria-hidden="true"></div>
+<div class="proj-peek" aria-hidden="true"></div>
 
 <nav class="site-nav">
   <div class="wrap">
@@ -150,7 +191,7 @@
     <ul class="proj-index">
 
       <li>
-        <a href="project-tata.html" class="proj-row" data-cover="assets/tata/tata-hero.webp">
+        <a href="project-tata.html" class="proj-row" data-cover="assets/tata/tata-hero.webp" data-peek="assets/tata/tata-cover-16x9.webp" data-tint="#d6d9ec">
           <span class="proj-num">01</span>
           <span class="proj-title">Tata — Pixel Journal City</span>
           <span class="proj-cat">Local-first Product</span>
@@ -159,7 +200,7 @@
       </li>
 
       <li>
-        <a href="project-melu.html" class="proj-row" data-cover="assets/melu/melu-cover-icon.svg">
+        <a href="project-melu.html" class="proj-row" data-cover="assets/melu/melu-cover-icon.svg" data-tint="#8fc9a6">
           <span class="proj-num">02</span>
           <span class="proj-title">MELU — AI Forest Radio Companion</span>
           <span class="proj-cat">AI Interaction</span>
@@ -168,7 +209,7 @@
       </li>
 
       <li>
-        <a href="project-kkday.html" class="proj-row" data-cover="assets/kkday/kkday-project-cover.svg">
+        <a href="project-kkday.html" class="proj-row" data-cover="assets/kkday/kkday-project-cover.svg" data-tint="#1f565c">
           <span class="proj-num">03</span>
           <span class="proj-title">KKday Interface UX Case Study</span>
           <span class="proj-cat">UX Research</span>
@@ -177,7 +218,7 @@
       </li>
 
       <li>
-        <a href="project-bamboofox-chatbot.html" class="proj-row" data-cover="assets/bamboofox-chatbot/bamboofox-chatbot-cover.webp">
+        <a href="project-bamboofox-chatbot.html" class="proj-row" data-cover="assets/bamboofox-chatbot/bamboofox-chatbot-cover.webp" data-tint="#3a4866">
           <span class="proj-num">04</span>
           <span class="proj-title">Bamboo Fox AI Chatbot</span>
           <span class="proj-cat">Conversational AI</span>
@@ -186,7 +227,7 @@
       </li>
 
       <li>
-        <a href="project-enigma.html" class="proj-row" data-cover="assets/enigma/cover-fox-forest.jpg">
+        <a href="project-enigma.html" class="proj-row" data-cover="assets/enigma/cover-fox-forest.jpg" data-tint="#a9b3a6">
           <span class="proj-num">05</span>
           <span class="proj-title">The Enigma of Bamboo Fox</span>
           <span class="proj-cat">Interactive Narrative</span>
@@ -208,12 +249,39 @@
     var bg = document.querySelector('.proj-bg');
     var index = document.querySelector('.proj-index');
     var rows = document.querySelectorAll('.proj-row');
-    if(!bg || !index) return;
+    var peek = document.querySelector('.proj-peek');
+    if(!bg || !index || !peek) return;
+
+    function placePeek(row){
+      var gap = 24;
+      var left = index.getBoundingClientRect().right + gap;
+      var width = Math.min(400, document.documentElement.clientWidth - left - gap);
+      var room = width >= 160;
+      peek.classList.toggle('has-room', room);
+      if(!room) return;
+      var height = width * 9 / 16;
+      var box = row.getBoundingClientRect();
+      var top = Math.max(88, Math.min(box.top + (box.height - height) / 2, window.innerHeight - height - gap));
+      // first reveal appears in place instead of flying in from the corner
+      var fresh = !body.classList.contains('proj-active');
+      if(fresh) peek.style.transition = 'opacity .35s ease';
+      peek.style.width = width + 'px';
+      peek.style.transform = 'translate(' + left + 'px,' + top + 'px)';
+      if(fresh){ peek.getBoundingClientRect(); peek.style.transition = ''; }
+    }
+
     rows.forEach(function(row){
+      var img = document.createElement('img');
+      img.src = row.getAttribute('data-peek') || row.getAttribute('data-cover');
+      img.alt = '';
+      peek.appendChild(img);
       row.addEventListener('mouseenter', function(){
         var cover = row.getAttribute('data-cover');
         if(cover){
           bg.style.backgroundImage = 'url("' + cover + '")';
+          bg.style.setProperty('--cover-tint', row.getAttribute('data-tint') || '');
+          placePeek(row);
+          peek.querySelectorAll('img').forEach(function(el){ el.classList.toggle('is-on', el === img); });
           body.classList.add('proj-active');
         }
       });
