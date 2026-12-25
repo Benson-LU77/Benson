@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <meta name="description" content="Selected projects in user research, product evaluation, conversational AI, and interactive storytelling.">
 <link rel="icon" type="image/png" href="assets/logo/hongqi-h-logo.png">
-<link rel="stylesheet" href="style.css?v=20261225-backdrop1">
+<link rel="stylesheet" href="style.css?v=20261225-foundation3">
 <style>
   /* ── Projects index (hover reveals a full-bleed cover) ── */
   .proj-bg{
@@ -33,7 +33,6 @@
   html, body{ overflow-x:hidden; }
   /* nav is always transparent here (like the homepage) — no cream bar, no divider,
      and nothing at the top that animates on its own beat */
-  .site-nav{ border-bottom:0; background:transparent; }
 
   .proj-index{ list-style:none; margin:0; padding:0; }
   /* no closing line under the last project, and no line above the footer */
@@ -53,7 +52,7 @@
   }
   .proj-num{ font-size:13px; letter-spacing:.08em; color:var(--olive); }
   .proj-title{
-    font-family:'Newsreader',serif; font-weight:500;
+    font-family:var(--font-serif); font-weight:500;
     font-size:clamp(20px,2.1vw,27px); line-height:1.2;
   }
   .proj-cat{

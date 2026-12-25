@@ -6,10 +6,10 @@
 <title>MELU — Hong-Qi Lu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@300;400;500&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@300;400;500&family=Press+Start+2P&family=Noto+Serif+TC:wght@500&display=swap" rel="stylesheet">
 <meta name="description" content="MELU — 一座藏在森林裡的 AI 音樂陪伴電台，結合 AI 對話、音樂推薦與情緒紀錄，已上線於 melu-fm.com。">
 <link rel="icon" type="image/png" href="assets/logo/hongqi-h-logo.png">
-<link rel="stylesheet" href="style.css?v=20261225-backdrop1">
+<link rel="stylesheet" href="style.css?v=20261225-foundation3">
 <style>
   /* Section rhythm: give each section more air and a firmer title hierarchy */
   .case-section{ padding:76px 0; }
@@ -41,7 +41,7 @@
     aspect-ratio:16 / 10;
     object-fit:cover;
     display:block;
-    border-radius:12px;
+    border-radius:var(--radius);
     background:#0b1712;
   }
   .melu-shots figcaption{ margin-top:14px; }
@@ -58,7 +58,13 @@
     font-size:0.95rem;
   }
   /* Full-width banner images (hero sheet, diagram) share one radius */
-  .melu-wide img{ border-radius:12px; }
+  .melu-wide img{ border-radius:var(--radius); }
+  /* The diagrams have round corners drawn in; back them with their own fill so
+     they sit square like every other image */
+  .case-section figure img[src*="melu-architecture"],
+  .case-section figure img[src*="melu-data-sync"]{ background:#0b1712; }
+  .case-section figure img[src*="melu-music-pipeline"],
+  .case-section figure img[src*="melu-user-flow"]{ background:#0e1a14; }
   /* Phone screenshots — keep their tall shape instead of the 16:10 crop */
   .melu-phones{
     display:flex;
@@ -75,7 +81,7 @@
     width:100%;
     height:auto;
     display:block;
-    border-radius:14px;
+    border-radius:var(--radius);
     background:#0b1712;
   }
   .melu-phones figcaption{ margin-top:14px; }
@@ -102,7 +108,7 @@
   .melu-film video{
     width:100%;
     display:block;
-    border-radius:12px;
+    border-radius:var(--radius);
     background:#0b1712;
     aspect-ratio:16 / 9;
     object-fit:cover;
@@ -125,15 +131,14 @@
   /* Lead line before the six steps — lower & larger */
   /* Sub-heading inside a section: clearly below the serif h2, clearly above body
      copy. The clay rule gives it a visual anchor without competing with h2. */
-  /* line-height stays generous: Newsreader carries no CJK, so Chinese falls back
-     to a system serif whose glyphs are taller than the Latin ones — a tight line
+  /* line-height stays generous: the Chinese serif's glyphs are taller than the Latin ones — a tight line
      box would crowd them against the rule above. */
   .melu-steps-lead{
     position:relative;
     margin-top:64px;
     margin-bottom:20px;
     padding-top:22px;
-    font-family:'Newsreader',serif;
+    font-family:var(--font-serif);
     font-size:18px;
     font-weight:500;
     line-height:1.7;
@@ -156,18 +161,18 @@
     margin-top:48px;
     padding:22px 26px;
     background:rgba(37,37,34,0.045);
-    border-radius:12px;
+    border-radius:var(--radius);
   }
-  .melu-techstack p{ margin:0; font-size:15px; line-height:1.85; opacity:.9; }
+  .melu-techstack p{ margin:0; font-size:15px; line-height:1.85; }
   .melu-techstack strong{ color:var(--charcoal); font-weight:600; }
   /* Takeaway note — subtle tinted box, pushed down */
   .melu-note{
     margin-top:48px;
     padding:22px 26px;
     background:rgba(37,37,34,0.045);
-    border-radius:12px;
+    border-radius:var(--radius);
   }
-  .melu-note p{ margin:0; font-size:15px; line-height:1.9; opacity:.9; }
+  .melu-note p{ margin:0; font-size:15px; line-height:1.9; }
   .melu-note strong{ color:var(--charcoal); }
   /* Iteration list — horizontal rows (head left, detail right) */
   .melu-iter{ margin-top:48px; }
@@ -184,9 +189,9 @@
   .melu-iter__body p{ margin:0; line-height:1.9; }
   /* Problem / Root cause / Fix labels — colour-coded */
   .melu-lbl{ font-weight:600; }
-  .melu-lbl--q{ color:#b0553f; } /* 問題 */
-  .melu-lbl--c{ color:#8c7a4b; } /* 根因 */
-  .melu-lbl--f{ color:#5e8368; } /* 修正 */
+  .melu-lbl--q{ color:#a24a35; } /* 問題 */
+  .melu-lbl--c{ color:#756433; } /* 根因 */
+  .melu-lbl--f{ color:#476a51; } /* 修正 */
   @media (max-width:700px){
     .melu-iter__row{ grid-template-columns:1fr; gap:10px; padding:22px 0; }
   }
@@ -209,9 +214,6 @@
   @media (max-width:640px){
     .melu-shots{ grid-template-columns:1fr; gap:24px; }
   }
-</style>
-<style>
-  .site-nav{ border-bottom:0; }
 </style>
 </head>
 <body>
@@ -509,7 +511,7 @@
     <figure class="case-image case-image--wide case-image--push">
       <img src="assets/melu/melu-user-flow.svg"
            alt="MELU 使用者流程圖：首頁 → 接收訊號（連接儀式）→ 陪伴對話（先接住情緒）→ 收到訊號（推薦歌曲/歌單）→ 聆聽（放下唱針、播放器＋佇列）；About 與 Signal Log 隨時可開啟；偵測到危機語句時進入最高優先的安全網支線"
-           loading="lazy" style="border-radius:16px;">
+           loading="lazy" style="border-radius:var(--radius);">
       <figcaption>
         User Flow｜主流程，加上「隨時可開啟」的 About / Signal Log，以及凌駕一切的安全網支線。</figcaption>
     </figure>
@@ -578,7 +580,7 @@
     <figure class="case-image case-image--wide case-image--push">
       <img src="assets/melu/melu-data-sync.svg"
            alt="MELU 資料同步流程：喜歡的歌、日誌與對話先寫進本機，再於背景同步到雲端；綁定 email 後可跨裝置還原"
-           loading="lazy" style="border-radius:16px;">
+           loading="lazy" style="border-radius:var(--radius);">
       <figcaption>
         資料一律先寫進你自己的裝置，雲端只在背景備份。所以斷網或雲端出狀況時，MELU 照常運作——同步是加分，不是前提。</figcaption>
     </figure>
@@ -666,7 +668,7 @@
     <figure class="case-image case-image--wide case-image--push">
       <img src="assets/melu/melu-architecture.svg"
            alt="MELU 系統架構圖：瀏覽器端的介面與本機資料、伺服器端的 API 與防護層，以及對話 AI、音樂服務、資料庫三個外部服務"
-           loading="lazy" style="border-radius:16px;">
+           loading="lazy" style="border-radius:var(--radius);">
       <figcaption>System Map｜前端、後端與外部服務的分工，以及資料流的方向。</figcaption>
     </figure>
 
@@ -679,7 +681,7 @@
     <figure class="case-image case-image--wide case-image--push">
       <img src="assets/melu/melu-music-pipeline.svg"
            alt="MELU 兩段式選歌流程圖：使用者訊息 → 模型提出搜尋語 → 伺服器查 Apple Music 目錄 → 模型只能從真實候選裡挑（選項鎖住＋歌手守衛）→ 二次驗證後交給播放器"
-           loading="lazy" style="border-radius:16px;">
+           loading="lazy" style="border-radius:var(--radius);">
     </figure>
 
     <div class="limitation-list melu-grid-2">
@@ -724,7 +726,7 @@
     <figure class="case-image case-image--wide case-image--push">
       <img src="assets/melu/melu-artist-guard-beforeafter.png"
            alt="播放佇列 before / after 對照：修正前，指名 Slayyyter 的歌單混進 Mariah Carey 的歌；加上歌手守衛後，整份歌單都是 Slayyyter"
-           loading="lazy" style="border-radius:16px;">
+           loading="lazy" style="border-radius:var(--radius);">
       <figcaption>歌手守衛 before / after：指名 Slayyyter 的歌單，從「混進別的歌手」到「整份都對」。</figcaption>
     </figure>
 

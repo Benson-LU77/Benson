@@ -6,7 +6,7 @@
 <title>Tata — Hong-Qi Lu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@300;400;500&family=Noto+Serif+TC:wght@500&display=swap" rel="stylesheet">
 <meta name="description" content="Tata — 一座用日記長成的像素城市。每晚寫一頁，字會變成一棟樓；零伺服器、零帳號，字永遠只住在使用者自己的裝置裡。已上線於 tata.page。">
 <link rel="icon" type="image/png" href="assets/logo/hongqi-h-logo.png">
 <meta property="og:type" content="website">
@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://benson-lu77.github.io/Benson/assets/tata/tata-og.png">
 <meta property="og:url" content="https://benson-lu77.github.io/Benson/project-tata.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=20261225-backdrop1">
+<link rel="stylesheet" href="style.css?v=20261225-foundation3">
 <link rel="stylesheet" href="assets/tata/city/tata-city.css?v=20261225-city1">
 <link rel="modulepreload" href="assets/tata/city/tata-city.js?v=20261225-city1">
 <link rel="modulepreload" href="assets/tata/city/tata-sprites.js">
@@ -52,7 +52,7 @@
     aspect-ratio:16 / 10;
     object-fit:cover;
     display:block;
-    border-radius:12px;
+    border-radius:var(--radius);
     background:#0a0a0c;
     image-rendering:auto;
   }
@@ -84,7 +84,7 @@
   .tata-pixel img{
     width:100%;
     display:block;
-    border-radius:12px;
+    border-radius:var(--radius);
     background:#0b0d10;
     image-rendering:pixelated;
     image-rendering:crisp-edges;
@@ -113,7 +113,7 @@
     width:100%;
     height:auto;
     display:block;
-    border-radius:14px;
+    border-radius:var(--radius);
     background:#0a0a0c;
   }
   .tata-phones figcaption{ margin-top:14px; }
@@ -137,7 +137,7 @@
     margin-top:64px;
     margin-bottom:20px;
     padding-top:22px;
-    font-family:'Newsreader',serif;
+    font-family:var(--font-serif);
     font-size:18px;
     font-weight:500;
     line-height:1.7;
@@ -163,9 +163,9 @@
     margin-top:48px;
     padding:22px 26px;
     background:rgba(37,37,34,0.045);
-    border-radius:12px;
+    border-radius:var(--radius);
   }
-  .tata-note p{ margin:0; font-size:15px; line-height:1.9; opacity:.9; }
+  .tata-note p{ margin:0; font-size:15px; line-height:1.9; }
   .tata-note strong{ color:var(--charcoal); }
 
   /* Iteration rows (head left, detail right) */
@@ -183,9 +183,9 @@
   .tata-iter__body p{ margin:0; line-height:1.9; }
   .tata-iter--tight{ margin-top:8px; }
   .tata-lbl{ font-weight:600; }
-  .tata-lbl--q{ color:#b0553f; }
-  .tata-lbl--c{ color:#8c7a4b; }
-  .tata-lbl--f{ color:#5e8368; }
+  .tata-lbl--q{ color:#a24a35; }
+  .tata-lbl--c{ color:#756433; }
+  .tata-lbl--f{ color:#476a51; }
   @media (max-width:700px){
     .tata-iter__row{ grid-template-columns:1fr; gap:10px; padding:22px 0; }
   }
@@ -211,9 +211,6 @@
     border:1px solid rgba(37,37,34,0.28);
   }
   .tata-cta__btn:hover{ transform:translateY(-2px); opacity:.92; }
-</style>
-<style>
-  .site-nav{ border-bottom:0; }
 </style>
 </head>
 <body>

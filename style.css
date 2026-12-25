@@ -4,6 +4,19 @@
   --charcoal: #252525;
   --olive: #626A5B; /* a11y: darkened from #7D8575 for WCAG AA text contrast */
   --clay: #935D48;  /* a11y: darkened from #A9705A for WCAG AA text contrast */
+
+  /* Newsreader and Inter carry no CJK. Naming the Chinese faces keeps every
+     browser on the same serif / sans instead of picking its own fallback.
+     Noto Serif TC is loaded on the case pages only; elsewhere it falls through. */
+  --font-serif: 'Newsreader', 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+  --font-sans: 'Inter', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Body copy as a solid colour. Do not fade text with opacity: it also fades
+     the muted and clay text inside, which drops them below WCAG AA. */
+  --text-body: #444441;
+
+  /* One corner for images, cards and notes. Pills and circles keep their own. */
+  --radius: 2px;
 }
 
 * {
@@ -20,7 +33,7 @@ body {
   background: linear-gradient(180deg, #f3f2ee 0%, #efeee9 48%, #f4f3ef 100%);
   min-height: 100vh;
   color: var(--charcoal);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-sans);
   font-weight: 300;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
@@ -37,8 +50,7 @@ body {
 .site-nav {
   position: relative;
   z-index: 20;
-  background: rgba(244, 241, 234, 0.9);
-  border-bottom: 1px solid rgba(37, 37, 37, 0.08);
+  background: transparent;
 }
 
 .site-nav .wrap {
@@ -53,7 +65,7 @@ body {
 }
 
 .site-nav .nav-name {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-size: 17px;
   color: var(--charcoal);
   text-decoration: none;
@@ -209,7 +221,7 @@ html {
 }
 
 .site-header.compact {
-  padding: 72px 0 48px;
+  padding: 36px 0 48px;
 }
 
 .site-header.slim {
@@ -247,7 +259,7 @@ html {
 }
 
 .site-header h1 {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-weight: 400;
   font-size: clamp(32px, 5vw, 52px);
   line-height: 1.25;
@@ -257,7 +269,7 @@ html {
 
 /* h1 used as page eyebrow (semantic heading, eyebrow visual) */
 .site-header h1.eyebrow {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-sans);
   font-weight: 300;
   font-size: 14px;
   line-height: 1.7;
@@ -316,7 +328,7 @@ html {
 }
 
 .intro-en {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-style: italic;
   font-size: 20px;
   line-height: 1.65;
@@ -345,7 +357,7 @@ html {
 }
 
 .cap-label {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-size: 19px;
   color: var(--clay);
   margin-bottom: 10px;
@@ -385,7 +397,7 @@ html {
 
 .work-visual {
   aspect-ratio: 4 / 3;
-  border-radius: 2px;
+  border-radius: var(--radius);
   background: var(--paper-white);
 }
 
@@ -403,7 +415,7 @@ html {
 }
 
 .work-text h2 {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-weight: 500;
   font-size: 28px;
   margin-bottom: 16px;
@@ -486,7 +498,7 @@ html {
 .site-footer a.footer-getintouch:hover { border-color: transparent; }
 .footer-getintouch__eyebrow {
   display: block;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-sans);
   font-weight: 400;
   font-size: 14px;
   letter-spacing: 0.04em;
@@ -497,7 +509,7 @@ html {
   position: relative;
   display: inline-block;
   padding-bottom: 10px;
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-weight: 400;
   font-size: clamp(24px, 4vw, 42px);
   line-height: 1.1;
@@ -609,7 +621,7 @@ html {
 }
 
 .project-card h3 {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-weight: 500;
   font-size: 22px;
 }
@@ -632,7 +644,7 @@ html {
 }
 
 .project-title {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-weight: 500;
   font-size: 22px;
   color: var(--charcoal);
@@ -654,17 +666,26 @@ html {
 }
 
 .case-section h2 {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-weight: 500;
   font-size: 24px;
   margin-bottom: 14px;
 }
 
+/* Regular, not the site's light 300: at 300 the Chinese strokes are too thin to
+   read as body copy. Emphasis is set explicitly because `bolder` on a 400 parent
+   jumps to 700, a weight Inter is not loaded in. */
+.case-section,
+.at-glance { font-weight: 400; }
+:where(.case-section strong, .case-section b) { font-weight: 500; }
+
+:where(.case-section p, .case-section li) { color: var(--text-body); }
 .case-section p {
   font-size: 15.5px;
   max-width: none;
-  opacity: 0.85;
 }
+
+:where(.case-section figure img, .case-section figure video) { border-radius: var(--radius); }
 
 /* ── At a glance (case-page summary) ── */
 .at-glance {
@@ -687,8 +708,7 @@ html {
 .at-glance__value {
   font-size: 15.5px;
   line-height: 1.7;
-  color: var(--charcoal);
-  opacity: 0.85;
+  color: var(--text-body);
   margin: 0;
   max-width: none;
 }
@@ -770,12 +790,11 @@ html { scroll-behavior: smooth; }
 .case-toc-widget:hover .case-toc-panel,
 .case-toc-panel.is-open { opacity: 1; visibility: visible; transform: none; }
 .case-toc-panel__title {
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-sans);
   font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--clay);
-  opacity: 0.9;
   margin: 0 0 12px;
 }
 .case-toc-panel ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
@@ -784,7 +803,7 @@ html { scroll-behavior: smooth; }
   display: flex;
   gap: 11px;
   padding: 7px 0;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-sans);
   font-size: 12px;
   line-height: 1.45;
   color: rgba(37, 37, 34, 0.62);
@@ -851,7 +870,7 @@ html { scroll-behavior: smooth; }
 }
 
 .project-nav-direction {
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 400;
   line-height: 1.4;
@@ -861,7 +880,7 @@ html { scroll-behavior: smooth; }
 }
 
 .project-nav-title {
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-sans);
   font-size: clamp(1rem, 1.8vw, 1.35rem);
   font-weight: 300;
   line-height: 1.45;
@@ -885,7 +904,7 @@ html { scroll-behavior: smooth; }
 }
 
 .resume-section h2 {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-weight: 500;
   font-size: 22px;
   color: var(--charcoal);
@@ -919,7 +938,7 @@ html { scroll-behavior: smooth; }
 }
 
 .resume-entry-head h3 {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-weight: 500;
   font-size: 18px;
   color: var(--charcoal);
@@ -936,9 +955,9 @@ html { scroll-behavior: smooth; }
   white-space: nowrap;
 }
 
+:where(.resume-entry p) { color: var(--text-body); }
 .resume-entry p {
   font-size: 15px;
-  opacity: 0.85;
   max-width: none;
 }
 
@@ -950,7 +969,7 @@ html { scroll-behavior: smooth; }
 
 .resume-positioning {
   margin: 0;
-  font-family: "Newsreader", serif;
+  font-family: var(--font-serif);
   font-size: clamp(1.65rem, 3vw, 2.35rem);
   font-weight: 400;
   font-style: normal;
@@ -963,7 +982,7 @@ html { scroll-behavior: smooth; }
 .resume-summary {
   margin: 14px 0 0;
   max-width: none;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-sans);
   font-size: 1rem;
   font-weight: 300;
   font-style: normal;
@@ -984,7 +1003,7 @@ html { scroll-behavior: smooth; }
   font-size: 14px;
   color: var(--charcoal);
   border: 1px solid var(--clay);
-  border-radius: 2px;
+  border-radius: var(--radius);
   text-decoration: none;
   transition: background 0.2s ease, color 0.2s ease;
 }
@@ -1000,7 +1019,7 @@ html { scroll-behavior: smooth; }
 }
 
 .contact-hero h1 {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-weight: 400;
   font-size: clamp(28px, 4vw, 40px);
   max-width: 520px;
@@ -1045,7 +1064,7 @@ html { scroll-behavior: smooth; }
 .contact-portrait figcaption strong {
   display: block;
   margin-top: 22px;
-  font-family: "Newsreader", serif;
+  font-family: var(--font-serif);
   font-size: 1.35rem;
   font-weight: 400;
   line-height: 1.3;
@@ -1055,12 +1074,12 @@ html { scroll-behavior: smooth; }
 .contact-portrait figcaption span {
   display: block;
   margin-top: 8px;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(66, 70, 64, 0.62);
+  color: var(--olive);
 }
 
 .contact-portrait img {
@@ -1172,7 +1191,7 @@ body { overflow-x: hidden; }
 }
 
 .case-section h3 {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-weight: 500;
   font-size: 18px;
   color: var(--charcoal);
@@ -1259,7 +1278,7 @@ body { overflow-x: hidden; }
 .persona-caption strong {
   display: block;
   margin: 0;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-sans);
   font-size: 1.05rem;
   font-weight: 500;
   line-height: 1.4;
@@ -1270,7 +1289,7 @@ body { overflow-x: hidden; }
   display: block;
   width: 100%;
   margin: 0;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.95rem;
   font-weight: 300;
   line-height: 1.75;
@@ -1377,8 +1396,7 @@ body { overflow-x: hidden; }
 }
 .meta-item p:not(.meta-label) {
   font-size: 13.5px;
-  color: var(--charcoal);
-  opacity: 0.8;
+  color: var(--text-body);
   line-height: 1.65;
   max-width: none;
 }
@@ -1391,7 +1409,6 @@ body { overflow-x: hidden; }
 }
 .contribution-note p:not(.meta-label) {
   font-size: 14px;
-  opacity: 0.8;
   line-height: 1.65;
   max-width: none;
 }
@@ -1423,15 +1440,15 @@ body { overflow-x: hidden; }
   background: var(--paper-white);
 }
 .strategy-flow article span {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-size: 22px;
   color: var(--clay);
-  opacity: 0.35;
+  opacity: 0.55;
   line-height: 1;
   display: block;
 }
 .strategy-flow article h3 {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-weight: 500;
   font-size: 14px;
   color: var(--charcoal);
@@ -1439,7 +1456,6 @@ body { overflow-x: hidden; }
 }
 .strategy-flow article p {
   font-size: 13px;
-  opacity: 0.7;
   line-height: 1.55;
   max-width: none;
 }
@@ -1476,8 +1492,7 @@ body { overflow-x: hidden; }
 }
 .research-flow span {
   font-size: 13px;
-  color: var(--charcoal);
-  opacity: 0.75;
+  color: var(--text-body);
 }
 .research-flow span:not(:last-child)::after {
   content: "→";
@@ -1499,14 +1514,14 @@ body { overflow-x: hidden; }
   gap: 10px;
 }
 .finding-num {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-size: 32px;
   color: var(--clay);
-  opacity: 0.25;
+  opacity: 0.55;
   line-height: 1;
 }
 .finding-card h3 {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-weight: 500;
   font-size: 16px;
   color: var(--charcoal);
@@ -1514,7 +1529,6 @@ body { overflow-x: hidden; }
 }
 .finding-card p {
   font-size: 13.5px;
-  opacity: 0.8;
   line-height: 1.65;
 }
 
@@ -1537,17 +1551,16 @@ body { overflow-x: hidden; }
   background: var(--paper-white);
 }
 .version-timeline article span {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-size: 12px;
   letter-spacing: 0.06em;
   color: var(--clay);
-  opacity: 0.8;
   display: block;
   margin-bottom: 8px;
   text-transform: uppercase;
 }
 .version-timeline article h3 {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-weight: 500;
   font-size: 13.5px;
   color: var(--charcoal);
@@ -1556,7 +1569,6 @@ body { overflow-x: hidden; }
 }
 .version-timeline article p {
   font-size: 12.5px;
-  opacity: 0.7;
   line-height: 1.55;
 }
 
@@ -1580,7 +1592,6 @@ body { overflow-x: hidden; }
   font-size: 14px;
   font-weight: 500;
   color: var(--charcoal);
-  opacity: 0.85;
 }
 .issue-response-table code {
   font-family: 'SFMono-Regular', 'Consolas', monospace;
@@ -1588,7 +1599,7 @@ body { overflow-x: hidden; }
   color: var(--olive);
   background: rgba(125,133,117,0.1);
   padding: 3px 7px;
-  border-radius: 2px;
+  border-radius: var(--radius);
 }
 
 /* ── Iteration list ── */
@@ -1603,10 +1614,9 @@ body { overflow-x: hidden; }
   gap: 20px;
 }
 .iteration-number {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-size: 48px;
   color: var(--clay);
-  opacity: 0.2;
   line-height: 1;
 }
 .iteration-label {
@@ -1618,7 +1628,7 @@ body { overflow-x: hidden; }
   margin-bottom: 4px;
 }
 .iteration-item h3 {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-weight: 500;
   font-size: 20px;
   color: var(--charcoal);
@@ -1626,7 +1636,6 @@ body { overflow-x: hidden; }
 }
 .iteration-item p:not(.iteration-label):not(.iteration-number) {
   font-size: 15px;
-  opacity: 0.85;
   line-height: 1.65;
   max-width: none;
 }
@@ -1655,7 +1664,7 @@ body { overflow-x: hidden; }
 .result-stats strong,
 .research-stats strong {
   display: block;
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-size: clamp(2.4rem, 5vw, 4rem);
   font-weight: 400;
   line-height: 1;
@@ -1669,7 +1678,7 @@ body { overflow-x: hidden; }
 
 /* ── Results section lists ── */
 .results-grid h3 {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-weight: 500;
   font-size: 17px;
   color: var(--charcoal);
@@ -1683,7 +1692,6 @@ body { overflow-x: hidden; }
 }
 .results-grid ul li {
   font-size: 14.5px;
-  opacity: 0.85;
   padding-left: 18px;
   position: relative;
   line-height: 1.55;
@@ -1834,11 +1842,6 @@ body { overflow-x: hidden; }
   line-height: 1.4;
 }
 
-.analysis-figure figcaption span,
-.interaction-figure figcaption span {
-  opacity: 0.85;
-}
-
 /* ── Strategy tags (replace full article grid) ── */
 .strategy-tags {
   display: flex;
@@ -1848,11 +1851,10 @@ body { overflow-x: hidden; }
 }
 .strategy-tags span {
   font-size: 13px;
-  color: var(--charcoal);
-  opacity: 0.7;
+  color: var(--text-body);
   padding: 6px 14px;
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: var(--radius);
   background: var(--paper-white);
 }
 
@@ -1861,7 +1863,6 @@ body { overflow-x: hidden; }
   font-size: 14px;
   color: var(--text-muted);
   margin-top: 8px;
-  opacity: 0.85;
   max-width: none;
 }
 
@@ -1882,7 +1883,7 @@ body { overflow-x: hidden; }
   max-width: 100%;
   height: auto;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--radius);
 }
 
 /* ── Guided onboarding pair: two screens side by side ── */
@@ -1908,7 +1909,7 @@ body { overflow-x: hidden; }
 }
 
 .solution-summary-grid h3 {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-weight: 500;
   font-size: 16px;
   color: var(--charcoal);
@@ -1917,7 +1918,6 @@ body { overflow-x: hidden; }
 
 .solution-summary-grid p {
   font-size: 13.5px;
-  opacity: 0.8;
   line-height: 1.65;
   max-width: none;
 }
@@ -1975,7 +1975,7 @@ body { overflow-x: hidden; }
   width: 100%;
   height: auto;
   background: #f4f1ea;
-  border-radius: 6px;
+  border-radius: var(--radius);
   box-shadow:
     0 28px 80px rgba(0, 48, 128, 0.16),
     0 8px 24px rgba(37, 37, 37, 0.08);
@@ -1990,7 +1990,7 @@ body { overflow-x: hidden; }
 }
 
 .mobile-screen figcaption strong {
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.95rem;
   font-weight: 500;
   line-height: 1.4;
@@ -2517,7 +2517,7 @@ body { overflow-x: hidden; }
 }
 
 .research-question-grid h3 {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-size: 1.1rem;
   font-weight: 500;
   line-height: 1.45;
@@ -2581,7 +2581,7 @@ body { overflow-x: hidden; }
 
 .evaluation-paths h3,
 .test-process h3 {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-size: 1.05rem;
   font-weight: 500;
   margin-bottom: 10px;
@@ -2628,7 +2628,7 @@ body { overflow-x: hidden; }
   width: 100%;
   height: auto;
   object-fit: contain;
-  border-radius: 2px;
+  border-radius: var(--radius);
 }
 
 .finding-body {
@@ -2646,7 +2646,7 @@ body { overflow-x: hidden; }
 }
 
 .finding-body h3 {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-size: clamp(1.1rem, 2vw, 1.3rem);
   font-weight: 500;
   line-height: 1.4;
@@ -2701,7 +2701,7 @@ body { overflow-x: hidden; }
 }
 
 .solution-body h3 {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-size: 1.05rem;
   font-weight: 500;
   line-height: 1.4;
@@ -2717,7 +2717,7 @@ body { overflow-x: hidden; }
 /* ── Outcome grid: number + description ── */
 .outcome-grid > div > strong {
   display: block;
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-size: clamp(2.4rem, 5vw, 4rem);
   font-weight: 400;
   line-height: 1;
@@ -2743,7 +2743,7 @@ body { overflow-x: hidden; }
 }
 
 .limitation-list h3 {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-size: 1.05rem;
   font-weight: 500;
   margin-bottom: 10px;
@@ -2831,7 +2831,7 @@ body { overflow-x: hidden; }
 .affinity-mapping-content h3 {
   max-width: 680px;
   margin: 0 0 24px;
-  font-family: "Newsreader", serif;
+  font-family: var(--font-serif);
   font-size: clamp(1.8rem, 3vw, 2.65rem);
   font-weight: 400;
   line-height: 1.15;
@@ -3160,7 +3160,7 @@ body { overflow-x: hidden; }
 .water-hero__bottom p,
 .water-hero__scroll {
   margin: 0;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   font-weight: 400;
   line-height: 1.5;
@@ -3181,7 +3181,7 @@ body { overflow-x: hidden; }
 
 .water-hero__kicker {
   margin: 0 0 26px;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 400;
   letter-spacing: 0.17em;
@@ -3191,7 +3191,7 @@ body { overflow-x: hidden; }
 
 .water-hero h1 {
   margin: 0;
-  font-family: "Newsreader", serif;
+  font-family: var(--font-serif);
   font-size: clamp(3.4rem, 6.8vw, 6.4rem);
   font-weight: 300;
   line-height: 0.92;
@@ -3206,7 +3206,7 @@ body { overflow-x: hidden; }
 
 .water-hero__intro p {
   margin: 0;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-sans);
   font-size: clamp(0.96rem, 1.2vw, 1.1rem);
   font-weight: 400;
   line-height: 1.9;
@@ -3253,7 +3253,7 @@ body { overflow-x: hidden; }
 
 .expertise-strip__label {
   margin: 0;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   font-weight: 400;
   letter-spacing: 0.15em;
@@ -3268,7 +3268,7 @@ body { overflow-x: hidden; }
 }
 
 .expertise-strip__list span {
-  font-family: "Newsreader", serif;
+  font-family: var(--font-serif);
   font-size: clamp(1.2rem, 2vw, 1.8rem);
   font-weight: 300;
   line-height: 1.35;
@@ -3293,7 +3293,7 @@ body { overflow-x: hidden; }
 
 .work-intro h2 {
   margin: 0;
-  font-family: "Newsreader", serif;
+  font-family: var(--font-serif);
   font-size: clamp(2.2rem, 4.4vw, 4.6rem);
   font-weight: 300;
   line-height: 1.04;
@@ -3304,7 +3304,7 @@ body { overflow-x: hidden; }
 .work-intro__copy > p {
   max-width: 550px;
   margin: 30px 0 0;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.94rem;
   font-weight: 300;
   line-height: 1.8;
@@ -3333,7 +3333,7 @@ body { overflow-x: hidden; }
   justify-content: space-between;
   gap: 32px;
   margin-bottom: 36px;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.66rem;
   font-weight: 400;
   line-height: 1.5;
@@ -3368,7 +3368,7 @@ body { overflow-x: hidden; }
 .project-feature h3 {
   margin: 0;
   max-width: 520px;
-  font-family: "Newsreader", serif;
+  font-family: var(--font-serif);
   font-size: clamp(2rem, 4vw, 4rem);
   font-weight: 300;
   line-height: 1;
@@ -3379,7 +3379,7 @@ body { overflow-x: hidden; }
 .project-feature__view {
   display: inline-block;
   margin-top: 28px;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   font-weight: 400;
   letter-spacing: 0.13em;
@@ -3468,7 +3468,7 @@ body { overflow-x: hidden; }
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 2px;
+  border-radius: var(--radius);
   box-shadow: 0 16px 44px rgba(37, 37, 37, 0.14);
 }
 
@@ -3476,7 +3476,7 @@ body { overflow-x: hidden; }
 
 .home-profile__copy > p {
   margin: 0;
-  font-family: "Newsreader", serif;
+  font-family: var(--font-serif);
   font-size: clamp(1.6rem, 2.5vw, 2.5rem);
   font-weight: 300;
   line-height: 1.45;
@@ -3486,7 +3486,7 @@ body { overflow-x: hidden; }
 
 .home-profile__copy > p.home-profile__name {
   margin-top: 36px;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.95rem;
   font-weight: 500;
   line-height: 1.4;
@@ -3496,7 +3496,7 @@ body { overflow-x: hidden; }
 
 .home-profile__copy > p.home-profile__role {
   margin-top: 10px;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.76rem;
   font-weight: 400;
   line-height: 1.6;
@@ -3508,7 +3508,7 @@ body { overflow-x: hidden; }
 .home-profile__copy a {
   display: inline-block;
   margin-top: 38px;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 400;
   letter-spacing: 0.13em;
@@ -3735,7 +3735,7 @@ html.footer-in-view .case-toc-widget.is-ready {
 .project-panel__frame {
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: 2px;
+  border-radius: var(--radius);
   background: rgba(224, 224, 216, 0.45);
   box-shadow: 0 16px 44px rgba(37, 37, 37, 0.14);
 }
@@ -3769,7 +3769,7 @@ html.footer-in-view .case-toc-widget.is-ready {
 }
 
 .project-panel__num {
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   font-weight: 400;
   letter-spacing: 0.15em;
@@ -3778,7 +3778,7 @@ html.footer-in-view .case-toc-widget.is-ready {
 
 .project-panel__title {
   display: inline-block;
-  font-family: "Newsreader", serif;
+  font-family: var(--font-serif);
   font-size: clamp(1.45rem, 2.4vw, 2.2rem);
   font-weight: 300;
   line-height: 1.15;
@@ -3814,7 +3814,7 @@ html.footer-in-view .case-toc-widget.is-ready {
 
 .project-panel__meta {
   padding-top: 16px;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.66rem;
   font-weight: 400;
   letter-spacing: 0.15em;
@@ -3848,7 +3848,7 @@ html.footer-in-view .case-toc-widget.is-ready {
 }
 
 .project-index__viewall a {
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   font-weight: 400;
   letter-spacing: 0.15em;
@@ -3897,7 +3897,7 @@ html.footer-in-view .case-toc-widget.is-ready {
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    border-radius: 2px;
+    border-radius: var(--radius);
     margin-top: 14px;
   }
 

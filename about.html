@@ -9,10 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <meta name="description" content="About Hong-Qi Lu — working across UX research, research synthesis, experience strategy, and AI interaction.">
 <link rel="icon" type="image/png" href="assets/logo/hongqi-h-logo.png">
-<link rel="stylesheet" href="style.css?v=20261225-backdrop1">
+<link rel="stylesheet" href="style.css?v=20261225-foundation3">
 <style>
   html{ scroll-behavior:smooth; }
-  .site-nav{ border-bottom:0; }
   /* hero scroll cue */
   .site-header.compact{ position:relative; }
   .about-scroll{
@@ -48,7 +47,7 @@
   .resume-section{ border-top:0; padding:26px 0; }
   /* section titles as small letter-spaced uppercase labels (clay) */
   .resume-section h2{
-    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:var(--font-sans);
     font-weight:400;
     font-size:13px;
     letter-spacing:0.09em;
@@ -79,7 +78,7 @@
       min-height:calc(100svh - 84px);
       display:flex;
       flex-direction:column;
-      padding-top:44px;
+      padding-top:36px;
       padding-bottom:44px;
     }
     /* smooth glide when the SCROLL cue is clicked */
@@ -114,7 +113,7 @@
     left:0; top:0; right:0; bottom:0;
     transform:translate(12px, 12px);
     background:#e7e2d5;
-    border-radius:4px;
+    border-radius:var(--radius);
     z-index:0;
     opacity:0;
     transition:opacity .5s ease, transform .5s ease;
@@ -127,7 +126,7 @@
     max-width:300px;
     aspect-ratio:4 / 5;
     object-fit:cover;
-    border-radius:4px;
+    border-radius:var(--radius);
     display:block;
   }
   @media (max-width:860px){
@@ -138,7 +137,7 @@
   }
   .about-narrative{
     margin-top:16px;
-    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:var(--font-sans);
     font-size:1rem;
     font-weight:300;
     line-height:1.8;
@@ -147,7 +146,7 @@
   }
   .about-hero-meta{
     margin:22px 0 0;
-    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:var(--font-sans);
     font-size:.72rem;
     font-weight:400;
     letter-spacing:.12em;
@@ -197,12 +196,12 @@
   .about-method-number {
     display: block;
     margin-bottom: 16px;
-    font-family: "Newsreader", serif;
+    font-family: var(--font-serif);
     font-size: 2.4rem;
     font-weight: 300;
     line-height: 1;
     color: var(--clay);
-    opacity: 0.28;
+    opacity: 0.55;
   }
   .about-method-grid h3 {
     margin-bottom: 8px;
@@ -216,12 +215,12 @@
   }
   .about-practice-heading{
     margin:0 0 14px;
-    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:var(--font-sans);
     font-size:.68rem;
     font-weight:500;
     letter-spacing:.1em;
     text-transform:uppercase;
-    color:rgba(162,93,69,.78);
+    color:var(--clay);
   }
   .about-practice .cap-grid{
     grid-template-columns:1fr;
@@ -247,7 +246,7 @@
   }
   .about-next__heading{
     margin:0 0 clamp(22px,3vw,32px);
-    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:var(--font-sans);
     font-size:.72rem;
     font-weight:400;
     letter-spacing:.12em;
@@ -279,7 +278,7 @@
     overflow:hidden;
     scroll-snap-align:start;
     border:1px solid rgba(37,37,37,.1);
-    border-radius:4px;
+    border-radius:var(--radius);
     background:var(--paper-white);
   }
   .about-work-card img{
