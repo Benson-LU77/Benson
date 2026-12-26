@@ -3645,7 +3645,8 @@ body.page-quiet {
   color: #242421;
 }
 
-.home-profile__link {
+/* two classes, to win over the general link rule above */
+.home-profile__copy .home-profile__link {
   display: inline-flex;
   align-items: center;
   gap: 7px;
