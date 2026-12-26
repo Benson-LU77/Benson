@@ -4126,7 +4126,7 @@ html.footer-in-view .case-toc-widget.is-ready {
   }
 
   /* half-width captions are too narrow for text-tail.js to hold six characters together */
-  :is(.character-card, .battle-card, .mobile-screen, .melu-phones, .tata-phones, .prototype-grid) text-tail {
+  :is(.character-card, .battle-card, .interaction-figure, .mobile-screen, .melu-phones, .tata-phones, .prototype-grid) text-tail {
     white-space: normal !important;
   }
 }
@@ -4481,6 +4481,78 @@ html.footer-in-view .case-toc-widget.is-ready {
 
 .zoom.is-near .zoom__plus {
   transform: scaleY(0);
+}
+
+/* ── Case pages: one type scale ──
+   Three sizes for words: 12 labels; 14 captions, facts and narrow columns;
+   15.5 reading. Two for the headings under a section title: 18 and 21. */
+.page-case-wide {
+  --t-label: 12px;
+  --t-small: 14px;
+  --t-read: 15.5px;
+  --t-sub: 18px;
+  --t-lead: clamp(19px, 1.6vw, 21px);
+}
+
+/* the conclusion comes first, so it is set as a statement, not as body copy */
+.page-case-wide .at-glance { padding: clamp(36px, 4.4vw, 60px) 0; }
+.page-case-wide .at-glance__label { font-size: var(--t-label); margin-bottom: 14px; }
+.page-case-wide .at-glance__value {
+  font-family: var(--font-serif);
+  font-size: var(--t-lead);
+  line-height: 1.42;
+  color: var(--charcoal);
+  text-wrap: balance;
+}
+
+.page-case-wide .case-section :is(.research-stats span, .result-stats span,
+  .research-question-grid span, .challenge-grid span, .interaction-loop span, .battle-number,
+  .affinity-analysis-steps article > span, .evaluation-paths span, .test-process span,
+  .limitation-list span, .finding-body > span, .solution-body > span) {
+  font-size: var(--t-label);
+}
+
+.page-case-wide .case-section :is(.meta-item p:not(.meta-label), figcaption, figcaption span:not(.battle-number),
+  figcaption p, .role-state-grid span, .narrative-themes span, .strategy-tags span, .research-flow span,
+  .research-stats small, .case-resource-link a, .affinity-analysis-steps p, .limitation-list p,
+  .findings-grid--four p, .interaction-loop:not(.melu-grid-3) p, .outcome-grid > div > p:not(.meta-label),
+  .version-timeline p, .version-timeline h3) {
+  font-size: var(--t-small);
+  line-height: 1.65;
+}
+.page-case-wide .case-section .version-timeline h3 { line-height: 1.35; }
+
+.page-case-wide .case-section :is(.contribution-note p:not(.meta-label), .affinity-mapping-content > p:not(.meta-label),
+  .research-question-grid p, .evaluation-paths p, .test-process p, .finding-body p, .solution-body p,
+  .iteration-copy > p:not(.iteration-label, .iteration-number),
+  .results-grid li, .melu-note p, .melu-techstack p, .tata-note p, .melu-iter__body p, .tata-iter__body p) {
+  font-size: var(--t-read);
+  line-height: 1.7;
+}
+.page-case-wide .case-section :is(.affinity-analysis-steps h4, figcaption > strong) {
+  font-size: var(--t-read);
+}
+
+.page-case-wide .case-section :is(.research-question-grid h3, .evaluation-paths h3, .test-process h3,
+  .limitation-list h3, .solution-body h3, .finding-card h3, .results-grid h3) {
+  font-size: var(--t-sub);
+  line-height: 1.45;
+}
+.page-case-wide .case-section :is(.finding-body h3, .affinity-mapping-content h3, .iteration-copy h3) {
+  font-size: var(--t-lead);
+  line-height: 1.4;
+}
+
+/* about 42 Chinese characters to a line; pictures keep the full column */
+.page-case-wide .case-section > .wrap > p:not(.case-label),
+.page-case-wide .case-section .contribution-note > p { max-width: 42em; }
+.page-case-wide .case-section :is(.case-image > figcaption, figcaption > span) { max-width: 46.5em; }
+
+@media (max-width: 640px) {
+  /* half-width cells on a phone: labels a step smaller so most stay on one line */
+  .page-case-wide .case-section :is(.research-stats, .result-stats) > div > span { font-size: 11px; letter-spacing: .02em; }
+  .page-case-wide .case-section .research-stats > div > small { letter-spacing: 0; }
+  .page-case-wide .case-section .meta-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 /* ── Case pages: arriving from the Projects list (cover-transition.js) ──
