@@ -14,12 +14,12 @@
 <meta property="og:title" content="MELU — Hong-Qi Lu">
 <meta property="og:description" content="MELU — 一座藏在森林裡的 AI 音樂陪伴電台，結合 AI 對話、音樂推薦與情緒紀錄，已上線於 melu-fm.com。">
 <meta property="og:url" content="https://benson-lu77.github.io/Benson/project-melu.html">
-<meta property="og:image" content="https://benson-lu77.github.io/Benson/assets/og/melu.jpg">
+<meta property="og:image" content="https://benson-lu77.github.io/Benson/assets/og/melu.jpg?v=20261226m">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/logo/hongqi-h-logo-192.png">
-<link rel="stylesheet" href="style.css?v=20261226-type1">
+<link rel="stylesheet" href="style.css?v=20261226-wide1">
 <style>
   /* Section rhythm: give each section more air and a firmer title hierarchy */
   .case-section{ padding:76px 0; }
@@ -69,12 +69,7 @@
   }
   /* Full-width banner images (hero sheet, diagram) share one radius */
   .melu-wide img{ border-radius:var(--radius); }
-  /* The diagrams have round corners drawn in; back them with their own fill so
-     they sit square like every other image */
-  .case-section figure img[src*="melu-architecture"],
-  .case-section figure img[src*="melu-data-sync"]{ background:#0b1712; }
-  .case-section figure img[src*="melu-music-pipeline"],
-  .case-section figure img[src*="melu-user-flow"]{ background:#0e1a14; }
+  .melu-diagram img{ display:block; width:100%; height:auto; }
   /* Phone screenshots — keep their tall shape instead of the 16:10 crop */
   .melu-phones{
     display:flex;
@@ -203,6 +198,7 @@
   .melu-lbl--q{ color:#a24a35; } /* 問題 */
   .melu-lbl--c{ color:#756433; } /* 根因 */
   .melu-lbl--f{ color:#476a51; } /* 修正 */
+  .melu-lbl--r{ color:var(--text); } /* 結果 */
   @media (max-width:700px){
     .melu-iter__row{ grid-template-columns:1fr; gap:10px; padding:22px 0; }
   }
@@ -301,7 +297,7 @@
 <section class="project-hero" id="cover">
   <div class="project-hero__inner">
     <img
-      src="assets/melu/melu-hero-night.webp?v=20261225"
+      src="assets/melu/melu-hero-night.webp?v=20261226m"
       alt="MELU 首頁夜間森林場景，畫面中有角色梅露與「接收訊號」按鈕"
     >
   </div>
@@ -316,7 +312,7 @@
     </div>
     <div class="at-glance__item">
       <p class="at-glance__label">Outcome</p>
-      <p class="at-glance__value">Solo-built and shipped as a live, installable PWA at melu-fm.com. Seven weeks in: 44 users with real activity, 50 conversations, 115 plays.</p>
+      <p class="at-glance__value">Solo-built and shipped as a live, installable PWA at melu-fm.com. By September 2026: 46 people with real activity, at least 53 conversations, 116 plays.</p>
     </div>
   </div>
 </section>
@@ -416,7 +412,7 @@
 
     <figure style="margin:0 0 24px;display:flex;align-items:center;gap:16px;">
       <img
-        src="assets/melu/melu-icon.svg"
+        src="assets/melu/melu-icon.svg?v=20261226m"
         alt="MELU 品牌識別圖示，深森林底色與天線訊號燈"
         width="64" height="64"
         style="width:64px;height:64px;border-radius:14px;flex:none;"
@@ -460,16 +456,16 @@
     <h2>梅露是一名外星播音員，不是服務型機器人</h2>
 
     <p>
-      這個區別很重要：她會觀察、會安靜、有自己的節奏，而不是隨時待命、過度殷勤的助理。她的外殼保留了自己動手修補的痕跡，胸口那顆會發光的「訊號核心」就是名字裡的 Lux，也是她對外發送與接收訊號的部位。</p>
+      這個區別很重要：她會觀察、會安靜、有自己的節奏，而不是隨時待命、過度殷勤的助理。她胸前還留著一塊自己補上的貼片，胸口那顆會發光的「訊號核心」就是名字裡的 Lux，也是她對外發送與接收訊號的部位。</p>
 
     <figure class="case-image case-image--wide case-image--push">
       <img
-        src="assets/melu/melu-turnaround.webp"
-        alt="梅露角色三視圖，展示正面、側面與背面，含天線感應環、胸口訊號核心與修補痕跡"
+        src="assets/melu/melu-turnaround.webp?v=20261226m"
+        alt="梅露角色三視圖，展示正面、側面與背面，含天線感應環、胸口訊號核心與胸前貼片"
         loading="lazy"
       >
       <figcaption>
-        Melu — Character Turnaround｜天線頂端的感應環是真正的「接收器官」，側邊的「22」銘牌對應身份代號 CODE 22。</figcaption>
+        Melu — Character Turnaround｜正面、側面與背面。天線頂端的感應環，是真正的「接收器官」。</figcaption>
     </figure>
 
     <div class="meta-grid melu-grid-3">
@@ -477,13 +473,13 @@
       <div class="meta-item">
         <p class="meta-label">Signal Core</p>
         <p>
-          胸口的發光核心維持低頻率的呼吸感，只在接收、修理或廣播時亮起。</p>
+          胸口的核心平時就亮著，光像呼吸一樣緩緩起伏。</p>
       </div>
 
       <div class="meta-item">
         <p class="meta-label">Salvaged Body</p>
         <p>
-          輕微不對稱的機身與外殼接縫，暗示她是東拼西湊修好的，而非工廠量產。</p>
+          胸前的貼片、腰間與後腦的接縫，暗示她是東拼西湊修好的，而非工廠量產。</p>
       </div>
 
       <div class="meta-item">
@@ -510,7 +506,7 @@
 
       <figure>
         <img
-          src="assets/melu/melu-hero-night.webp?v=20261225"
+          src="assets/melu/melu-hero-night.webp?v=20261226m"
           alt="MELU 首頁夜間森林場景，含角色梅露與「接收訊號」按鈕"
           loading="lazy"
         >
@@ -522,7 +518,7 @@
 
       <figure>
         <img
-          src="assets/melu/melu-companion-day.webp"
+          src="assets/melu/melu-companion-day.webp?v=20261226r"
           alt="MELU 陪伴模式頁面，包含對話介面與音樂播放器"
           loading="lazy"
         >
@@ -534,12 +530,11 @@
 
     </div>
 
-    <figure class="case-image case-image--wide case-image--push">
-      <img src="assets/melu/melu-user-flow.svg"
-           alt="MELU 使用者流程圖：首頁 → 接收訊號（連接儀式）→ 陪伴對話（先接住情緒）→ 收到訊號（推薦歌曲/歌單）→ 聆聽（放下唱針、播放器＋佇列）；About 與 Signal Log 隨時可開啟；偵測到危機語句時進入最高優先的安全網支線"
-           loading="lazy" style="border-radius:var(--radius);">
-      <figcaption>
-        User Flow｜主流程，加上「隨時可開啟」的 About / Signal Log，以及凌駕一切的安全網支線。</figcaption>
+    <figure class="case-image case-image--wide case-image--push melu-diagram">
+      <img src="assets/melu/melu-user-flow.svg?v=20261226w" width="1280" height="668"
+           alt="MELU 使用流程：打開電台、說說現在的心情、收到一首歌，再放下唱針聽下去；任何時候出現危機語句，都會停止推歌、改給求助專線"
+           loading="lazy">
+      <figcaption>先聊心情，再收到歌；出現危機語句時，求助資源優先。</figcaption>
     </figure>
 
     <p class="melu-steps-lead">實際操作，是這樣六步：</p>
@@ -586,29 +581,28 @@
     <h2>把「電台」變成產品的功能</h2>
     <div class="melu-shots">
       <figure>
-        <img src="assets/melu/melu-player.webp" alt="MELU 黑膠風格播放器特寫，含唱片、唱臂與播放控制" loading="lazy">
+        <img src="assets/melu/melu-player.webp?v=20261226y" alt="MELU 黑膠播放器：轉動中的唱片與唱臂，下方是隨機、上一首、播放、下一首與循環按鈕" loading="lazy">
         <figcaption><strong>Vinyl Player</strong><span>黑膠與唱臂放針儀式；播放控制列含隨機、循環與進度拖曳。</span></figcaption>
       </figure>
       <figure>
-        <img src="assets/melu/melu-queue.webp" alt="MELU 播放佇列面板，含現在播放、接下來與播放過三段" loading="lazy">
+        <img src="assets/melu/melu-queue.webp?v=20261226r" alt="MELU 播放佇列面板，含現在播放、接下來與播放過三段" loading="lazy">
         <figcaption><strong>Play Queue</strong><span>現在播放／接下來／播放過三段；可拖曳排序、隨機、立即播放或排到下一首。</span></figcaption>
       </figure>
       <figure>
-        <img src="assets/melu/melu-companion-night.webp" alt="MELU 陪伴頁夜間實機畫面，含對話與收斂後頂欄" loading="lazy">
+        <img src="assets/melu/melu-companion-night.webp?v=20261226r" alt="MELU 陪伴頁夜間實機畫面，含對話與收斂後頂欄" loading="lazy">
         <figcaption><strong>Companion Chat</strong><span>先接住情緒、再自然承接一段音樂推薦的陪伴式對話。</span></figcaption>
       </figure>
       <figure>
-        <img src="assets/melu/melu-signal-log.webp" alt="MELU Signal Log 情緒紀錄時間軸" loading="lazy">
-        <figcaption><strong>Signal Log</strong><span>輕量的心情簽到時間軸，讓情緒可以被隨手留下；預設留在自己的裝置，綁定後才跨裝置同步。</span></figcaption>
+        <img src="assets/melu/melu-signal-log.webp?v=20261226r" alt="MELU Signal Log 情緒紀錄時間軸" loading="lazy">
+        <figcaption><strong>Signal Log</strong><span>輕量的心情簽到時間軸，讓情緒可以被隨手留下；先存在自己的裝置，再備份到雲端；綁定 email 後可以跨裝置找回。</span></figcaption>
       </figure>
     </div>
 
-    <figure class="case-image case-image--wide case-image--push">
-      <img src="assets/melu/melu-data-sync.svg"
-           alt="MELU 資料同步流程：喜歡的歌、日誌與對話先寫進本機，再於背景同步到雲端；綁定 email 後可跨裝置還原"
-           loading="lazy" style="border-radius:var(--radius);">
-      <figcaption>
-        資料一律先寫進你自己的裝置，雲端只在背景備份。所以斷網或雲端出狀況時，MELU 照常運作——同步是加分，不是前提。</figcaption>
+    <figure class="case-image case-image--wide case-image--push melu-diagram">
+      <img src="assets/melu/melu-data-sync.svg?v=20261226x" width="1280" height="850"
+           alt="MELU 資料同步流程：紀錄立刻存在這台裝置，約 2.5 秒後備份到雲端；兩台裝置都改過時，先備份本機版，再合併兩邊的紀錄"
+           loading="lazy">
+      <figcaption>先存在自己的裝置，再備份到雲端。雲端出狀況時，本機的紀錄還在；兩台裝置都改過，就合併兩邊。</figcaption>
     </figure>
   </div>
 </section>
@@ -621,13 +615,13 @@
     <h2>兩個核心意象：一片安靜的森林，與一段外星訊號</h2>
 
     <p>
-      夜間模式以分層的深色森林、月光冷調高光為底，主要點綴色是薄荷般的「訊號綠」；日間模式則轉為暖奶油色的清晨森林——被設計成「另一個時刻」，而不是把夜晚調亮的版本。所有顏色都收在一套統一的色彩系統裡，一鍵切換日／夜；兩種模式的文字對比都通過無障礙標準（WCAG AA）。</p>
+      夜間模式以分層的深色森林、月光冷調高光為底，主要點綴色是薄荷般的「訊號綠」；日間模式則轉為淡藍天空、暖奶油色晨光的清晨森林——被設計成「另一個時刻」，而不是把夜晚調亮的版本。所有顏色都收在一套統一的色彩系統裡，一鍵切換日／夜；兩種模式的文字對比都通過無障礙標準（WCAG AA）。</p>
 
     <div class="melu-shots">
 
       <figure>
         <img
-          src="assets/melu/melu-hero-night.webp?v=20261225"
+          src="assets/melu/melu-hero-night.webp?v=20261226m"
           alt="MELU 首頁夜間森林場景，冷色調月光與訊號綠點綴"
           loading="lazy"
         >
@@ -639,13 +633,13 @@
 
       <figure>
         <img
-          src="assets/melu/melu-hero-day.webp?v=20261225"
+          src="assets/melu/melu-hero-day.webp?v=20261226m"
           alt="MELU 首頁清晨森林場景，暖色調晨光"
           loading="lazy"
         >
         <figcaption>
           <strong>Day Mode</strong>
-          <span>暖奶油色的清晨森林，作為「另一個時刻」，而非夜晚的加亮版。</span>
+          <span>淡藍天空與暖奶油色晨光，作為「另一個時刻」，而非夜晚的加亮版。</span>
         </figcaption>
       </figure>
 
@@ -670,15 +664,15 @@
     <p class="melu-steps-lead">不只一種溫柔：讓使用者決定被說話的方式</p>
 
     <p>
-      同一個梅露，有三種說話溫度：溫柔傾聽、直率回應、靜靜陪伴。這不是換個語助詞而已——「直率」會中英夾雜、會直接站隊，會說出「他這樣太扯了吧」；「靜靜陪伴」則幾乎不提問，只留白。</p>
+      同一個梅露，有兩種說話溫度：溫柔傾聽、毒舌損友。這不是換個語助詞而已——「溫柔」先接住你，慢慢聽你說；「毒舌」會中英夾雜、直接吐槽你本人，但每次都站在你這邊，發現你真的低落時，也會收起玩笑。</p>
 
     <p class="paragraph-spaced">
-      但無論切到哪一個頻率，安全守則完全不變。這是刻意的架構決定：<strong>語氣是使用者可以調的，安全不是</strong>。三種頻率被鎖成固定選項、不開放自由輸入，每一層都明文宣告不覆蓋任何既有規則——使用者無法透過選語氣來繞過任何一條防線。</p>
+      但無論切到哪一個頻率，安全守則完全不變。這是刻意的架構決定：<strong>語氣是使用者可以調的，安全不是</strong>。兩種頻率被鎖成固定選項、不開放自由輸入，每一層都明文宣告不覆蓋任何既有規則——使用者無法透過選語氣來繞過任何一條防線。</p>
 
     <p class="melu-steps-lead">安全，優先於流暢</p>
 
     <p>
-      安全網做了三層：<strong>角色設定</strong>遇到危機語句立刻停止推薦、優先給求助資源；<strong>客戶端關鍵詞</strong>獨立把關，不完全依賴模型判斷；即使模型回了別的，<strong>伺服器</strong>也會覆蓋成安全回應。觸發時浮現的是台灣在地的求助專線，而不是一句泛泛的關心。</p>
+      安全網做了三層：<strong>伺服器</strong>偵測到危機語句時，不會把訊息交給模型，直接回覆求助資源；<strong>客戶端關鍵詞</strong>獨立把關，就算連線出錯也會顯示求助資源；<strong>角色設定</strong>則要求梅露停止推薦、優先給求助資源。觸發時浮現的是台灣在地的求助專線，而不是一句泛泛的關心。</p>
   </div>
 </section>
 
@@ -689,43 +683,43 @@
     <h2>一個人，把整座電台從頭接到尾</h2>
 
     <p>
-      畫面、後端、資料與部署都在同一個專案裡，由我一個人完成。瀏覽器這一側是聊天、黑膠播放器與佇列；伺服器那一側負責接住每一次請求，再往外接三個各司其職的服務：一個負責聽懂與回應、一個提供真實曲庫與播放、一個把資料安全地留下來。每個服務都只拿到自己需要的最小權限。</p>
+      畫面、後端、資料與部署都由我一個人完成。使用者在瀏覽器裡聊天、聽歌；訊息先送到 MELU 的伺服器，檢查過才交給 Claude，Claude 的金鑰只放在伺服器。音樂由瀏覽器直接向 Apple Music 播放，個人紀錄則備份到 Supabase。</p>
 
-    <figure class="case-image case-image--wide case-image--push">
-      <img src="assets/melu/melu-architecture.svg"
-           alt="MELU 系統架構圖：瀏覽器端的介面與本機資料、伺服器端的 API 與防護層，以及對話 AI、音樂服務、資料庫三個外部服務"
-           loading="lazy" style="border-radius:var(--radius);">
-      <figcaption>System Map｜前端、後端與外部服務的分工，以及資料流的方向。</figcaption>
+    <figure class="case-image case-image--wide case-image--push melu-diagram">
+      <img src="assets/melu/melu-architecture.svg?v=20261226w" width="1280" height="896"
+           alt="MELU 系統架構：瀏覽器把訊息送到 MELU 伺服器，伺服器再連 Claude 與 Apple Music 曲庫；播放直接連 Apple Music，備份直接連 Supabase"
+           loading="lazy">
+      <figcaption>訊息經過 MELU 伺服器；播放和備份由瀏覽器直接連線。</figcaption>
     </figure>
 
-    <p class="melu-steps-lead">最重要的一段：讓 AI 永遠不會憑空捏造一首歌</p>
+    <p class="melu-steps-lead">最重要的一段：AI 挑歌，但不能編歌</p>
 
     <p>
-      這類產品最怕 AI「報一首其實不存在的歌」。MELU 用<strong>兩段式選歌</strong>把這件事從架構上擋掉：
-      模型永遠不直接輸出歌曲，它只能提出搜尋語，再從伺服器向 Apple Music 目錄查回的<strong>真實候選</strong>裡挑。</p>
+      這類產品最怕 AI「報一首其實不存在的歌」，所以 MELU 用<strong>兩段式選歌</strong>：模型先說想找什麼，伺服器再去 Apple Music 查；模型只能從查到的<strong>真實候選</strong>裡選，選完伺服器會再核對一次。都不適合時可以不選，梅露會直接說沒找到。</p>
 
-    <figure class="case-image case-image--wide case-image--push">
-      <img src="assets/melu/melu-music-pipeline.svg"
-           alt="MELU 兩段式選歌流程圖：使用者訊息 → 模型提出搜尋語 → 伺服器查 Apple Music 目錄 → 模型只能從真實候選裡挑（選項鎖住＋歌手守衛）→ 二次驗證後交給播放器"
-           loading="lazy" style="border-radius:var(--radius);">
+    <figure class="case-image case-image--wide case-image--push melu-diagram">
+      <img src="assets/melu/melu-music-pipeline.svg?v=20261226w" width="1280" height="508"
+           alt="MELU 選歌流程：AI 想好要找什麼，Apple Music 回傳真實的歌，AI 只能從候選裡挑，最後由伺服器核對"
+           loading="lazy">
+      <figcaption>模型負責挑，Apple Music 負責提供真實的歌，伺服器負責核對。</figcaption>
     </figure>
 
     <div class="limitation-list melu-grid-2">
       <article>
         <h3>單曲</h3>
-        <p>模型提搜尋語 → 伺服器查目錄 → 模型只能從查回來的真實候選裡挑（選項被鎖住、不能自由發揮）→ 再做一次驗證，取回權威的曲目資料。</p>
+        <p>模型只能從候選裡選一首，伺服器再用編號核對，取回正確的曲目資料。</p>
       </article>
       <article>
         <h3>整份歌單</h3>
-        <p>每首查詢帶「應該是誰唱的」，伺服器逐首比對歌手，對不上就跳過——不會在某歌手的歌單裡混進別人的歌。</p>
+        <p>指名歌手時，伺服器會逐首核對是誰唱的，對不上就跳過。</p>
       </article>
       <article>
         <h3>某張專輯</h3>
-        <p>直接向 Apple Music 取那張專輯的正版曲目清單（含「最新專輯」自動判定），曲目與歌手都由 Apple 保證。</p>
+        <p>直接取 Apple Music 上那張專輯的曲目，也能判斷哪一張是「最新專輯」。</p>
       </article>
       <article>
         <h3>沒接音樂服務時</h3>
-        <p>退為純聊天：誠實說明現在放不了歌，絕不憑空報一個曲名。</p>
+        <p>退為純聊天，梅露會直接說明現在放不了歌。</p>
       </article>
     </div>
 
@@ -735,7 +729,7 @@
       能不能播出聲音，牽涉到使用者有沒有音樂服務的訂閱。與其讓沒授權的人撞上一片空白，我做了兩層播放層級加一道誠實的退場：授權後可以聽完整首歌；沒授權時退成三十秒試聽；連試聽都沒有的舊曲目，介面會直說「暫時沒有音源」並自動跳下一首——不假裝能播。梅露也不會引用歌詞原文——一方面是版權，一方面是不想用歌詞去替使用者的情緒下定論。</p>
 
     <div class="melu-techstack">
-      <p><strong>技術堆疊</strong>　Next.js ＋ React、Anthropic API（讓 AI 的輸出鎖進固定格式）、Apple MusicKit（安全地存取正版曲庫）、Supabase（帳號與跨裝置同步）；以 Vercel 部署、Cloudflare 管網域，並支援加到手機主畫面。另有一層簡→繁轉換，確保回覆不漏出簡體字。</p>
+      <p><strong>技術堆疊</strong>　Next.js ＋ React、Anthropic API（讓 AI 的輸出鎖進固定格式）、Apple MusicKit（安全地存取正版曲庫）、Supabase（帳號與跨裝置同步）；以 Vercel 部署、Cloudflare 管網域，並支援加到手機主畫面。回覆送出前，會統一轉成繁體。</p>
     </div>
   </div>
 </section>
@@ -746,15 +740,7 @@
     <p class="case-label">Testing &amp; Iteration</p>
     <h2>把它當成真的產品用，然後修</h2>
     <p>
-      這個產品不是「做完就結束」——我持續把它當真的產品在用，
-      而真正冒出來的問題，往往比想像的更基本。以下是幾個「用著用著發現 → 找到根因 → 修好」的例子。</p>
-
-    <figure class="case-image case-image--wide case-image--push">
-      <img src="assets/melu/melu-artist-guard-beforeafter.webp"
-           alt="播放佇列 before / after 對照：修正前，指名 Slayyyter 的歌單混進 Mariah Carey 的歌；加上歌手守衛後，整份歌單都是 Slayyyter"
-           loading="lazy" style="border-radius:var(--radius);">
-      <figcaption>歌手守衛 before / after：指名 Slayyyter 的歌單，從「混進別的歌手」到「整份都對」。</figcaption>
-    </figure>
+      這個產品不是「做完就結束」——我持續把它當真的產品在用，而真正冒出來的問題，往往比想像的更基本。以下三個例子，都從一個不對勁的地方開始。</p>
 
     <div class="melu-iter">
       <article class="melu-iter__row">
@@ -764,61 +750,38 @@
         </div>
         <div class="melu-iter__body">
           <p>
-            <strong class="melu-lbl melu-lbl--q">問題：</strong>要 Slayyyter 專輯的歌，佇列卻冒出 Mariah Carey 的聖誕歌（見上圖）。<br>
-            <strong class="melu-lbl melu-lbl--c">根因：</strong>「整份歌單」是唯一沒做歌手驗證的路徑——直接取了 Apple 搜尋的第一名。<br>
-            <strong class="melu-lbl melu-lbl--f">修正：</strong>每首查詢帶「應該是誰唱的」，伺服器逐首比對歌手、對不上就跳過；「某張專輯」則直接向 Apple 取正版曲目清單。</p>
-        </div>
-      </article>
-
-      <article class="melu-iter__row">
-        <div class="melu-iter__head">
-          <p class="meta-label">Iteration · Player</p>
-          <h3>「立即播放」要按兩下才會動</h3>
-        </div>
-        <div class="melu-iter__body">
-          <p>
-            <strong class="melu-lbl melu-lbl--q">問題：</strong>在佇列點「立即播放」，歌換了卻不出聲，得再手動放一次唱針。<br>
-            <strong class="melu-lbl melu-lbl--c">根因：</strong>換歌只移動了「目前播放」指標，沒有觸發「自動落針」。<br>
-            <strong class="melu-lbl melu-lbl--f">修正：</strong>點下時多送一個提示，讓播放器在換歌前先設好自動落針——現在一點就播，儀式感留給首播的歌。</p>
-        </div>
-      </article>
-
-      <article class="melu-iter__row">
-        <div class="melu-iter__head">
-          <p class="meta-label">Iteration · Player</p>
-          <h3>按了隨機，畫面看起來沒反應</h3>
-        </div>
-        <div class="melu-iter__body">
-          <p>
-            <strong class="melu-lbl melu-lbl--q">問題：</strong>隨機鈕會變色，但歌單看起來完全沒變，像壞了。<br>
-            <strong class="melu-lbl melu-lbl--c">根因：</strong>原本設計成「等這首播完才隨機抽下一首」，按下的當下沒有任何可見變化。<br>
-            <strong class="melu-lbl melu-lbl--f">修正：</strong>改成按下就<strong>立刻打散「接下來」的順序</strong>，並照打散後的順序播——所見即所播。</p>
+            <strong class="melu-lbl melu-lbl--q">問題：</strong>要 Slayyyter 的歌，歌單卻冒出 Mariah Carey 的聖誕歌。<br>
+            <strong class="melu-lbl melu-lbl--c">根因：</strong>只有歌單沒有核對歌手，直接拿搜尋結果的第一首。<br>
+            <strong class="melu-lbl melu-lbl--f">修正：</strong>每首歌都帶上「應該是誰唱的」，對不上就跳過。第一版只看名字有沒有包含，結果 FLO 會配到 Flo Rida，後來改成完整比對，再補上 GIVĒON 這類有特殊字母的名字。<br>
+            <strong class="melu-lbl melu-lbl--r">結果：</strong>現在要十首，拿到的十首都是同一位歌手。</p>
         </div>
       </article>
 
       <article class="melu-iter__row">
         <div class="melu-iter__head">
           <p class="meta-label">Iteration · Conversation</p>
-          <h3>梅露會「用猜的」、附和沒把握的事</h3>
+          <h3>一年多前的歌，被說成新歌</h3>
         </div>
         <div class="melu-iter__body">
           <p>
-            <strong class="melu-lbl melu-lbl--q">問題：</strong>使用者說某藝人做過某事，梅露沒查證就順著附和，甚至腦補細節。<br>
-            <strong class="melu-lbl melu-lbl--c">根因：</strong>模型純靠記憶回答，且天生傾向迎合使用者的前提。<br>
-            <strong class="melu-lbl melu-lbl--f">修正：</strong>接上「只查音樂」的事實查證、persona 改成「不確定先查、查不到就誠實說」，並要求遇到不認得的藝名（如中文譯名）先查再回。</p>
+            <strong class="melu-lbl melu-lbl--q">問題：</strong>回看一段實際對話時發現，使用者想聽新歌，梅露卻把一年多前的單曲說成新歌。<br>
+            <strong class="melu-lbl melu-lbl--c">根因：</strong>模型不知道今天的日期，候選資料也沒有發行日，只能憑印象說。<br>
+            <strong class="melu-lbl melu-lbl--f">修正：</strong>由伺服器提供今天日期和發行日，一年內才算新；要新歌時，先查熱門榜和相似歌手的新發行。<br>
+            <strong class="melu-lbl melu-lbl--r">結果：</strong>能不能說是「新歌」改由日期決定，並用測試固定這條規則。</p>
         </div>
       </article>
 
       <article class="melu-iter__row">
         <div class="melu-iter__head">
-          <p class="meta-label">Iteration · Localization</p>
-          <h3>繁體回覆偶爾漏出簡體字</h3>
+          <p class="meta-label">Iteration · Data</p>
+          <h3>有人聽了歌，卻沒有對話紀錄</h3>
         </div>
         <div class="melu-iter__body">
           <p>
-            <strong class="melu-lbl melu-lbl--q">問題：</strong>中文回覆裡混進「这／说／里」等簡體字。<br>
-            <strong class="melu-lbl melu-lbl--c">根因：</strong>AI 生成繁中時偶有滲漏，光靠提示詞壓不到 100%。<br>
-            <strong class="melu-lbl melu-lbl--f">修正：</strong>在伺服器端做確定性的簡→繁轉換，前端顯示層再兜一層——連舊訊息在畫面上都保證是繁體。</p>
+            <strong class="melu-lbl melu-lbl--q">問題：</strong>後台有 7 個人播過歌，卻沒有對話紀錄。但在 MELU，要先對話才拿得到歌——兩個數字互相矛盾。<br>
+            <strong class="melu-lbl melu-lbl--c">根因：</strong>對話要到關頁才存，雲端備份又要再等 2.5 秒；只來一次的人關掉頁面，備份就沒送出。<br>
+            <strong class="melu-lbl melu-lbl--f">修正：</strong>每次收到回覆就存；頁面一離開畫面，立刻備份。<br>
+            <strong class="melu-lbl melu-lbl--r">結果：</strong>離開頁面時，備份在 2 毫秒內就開始。之前漏掉的補不回來，所以舊的流失率只能當作上限。</p>
         </div>
       </article>
     </div>
@@ -826,10 +789,10 @@
     <p class="melu-steps-lead">修好之後，讓它不會再壞回去</p>
 
     <p>
-      每修好一個問題，我就補一條自動測試把那個行為鎖住——目前累積 107 個測試案例、457 條斷言，涵蓋選歌只能從真實候選裡挑、插播不能吞掉待播的歌、危機語句一定要被攔下來等關鍵規則。每次改動送出前都會全部跑一次，避免修 A 弄壞 B。這是一個人開發最需要的安全網：沒有同事幫你 code review，就讓測試當那個會說「你剛剛弄壞了」的人。</p>
+      每次修好問題，我會盡量補一條自動測試把那個行為鎖住——目前有 247 個測試案例，涵蓋選歌只能從真實候選裡挑、插播不能吞掉待播的歌、危機語句一定要被攔下來等關鍵規則。改動上線前會全部跑一次，避免修 A 弄壞 B。這是一個人開發最需要的安全網：沒有同事幫你 code review，就讓測試當那個會說「你剛剛弄壞了」的人。</p>
 
     <div class="melu-note">
-      <p>這些迭代有個共同點：問題常常不在「AI 夠不夠聰明」，而在<strong>互動的可預期性</strong>與<strong>輸出的可信度</strong>——按下去有沒有如預期反應、拿到的東西是不是真的。把這兩件事做對，產品才站得住。</p>
+      <p>這些迭代有個共同點：<strong>光憑感覺，找不到真正的原因</strong>。核對一次歌手、查一次發行日期、比對兩個矛盾的數字，才知道該修哪裡。</p>
     </div>
   </div>
 </section>
@@ -845,28 +808,13 @@
 
     <div class="melu-phones">
       <figure>
-        <img src="assets/melu/melu-mobile-home-night.jpg" alt="MELU 手機版首頁夜間畫面" loading="lazy">
+        <img src="assets/melu/melu-mobile-home-night.jpg?v=20261226m" alt="MELU 手機版首頁夜間畫面" loading="lazy">
         <figcaption><strong>Mobile Home</strong><span>手機版首頁，加到主畫面後沒有瀏覽器外框，等同一支獨立 App。</span></figcaption>
       </figure>
       <figure>
-        <img src="assets/melu/melu-mobile-chat-night.jpg" alt="MELU 手機版聊天頁夜間畫面，含迷你播放列與貼底輸入框" loading="lazy">
+        <img src="assets/melu/melu-mobile-chat-night.jpg?v=20261226r" alt="MELU 手機版聊天頁夜間畫面，含迷你播放列與貼底輸入框" loading="lazy">
         <figcaption><strong>Mobile Chat</strong><span>迷你播放列置頂、對話貼底，單手就能完成從聊天到播放的整段流程。</span></figcaption>
       </figure>
-    </div>
-
-    <div class="development-stages">
-      <article>
-        <p class="meta-label">01 · 觸控細節</p>
-        <p>面板打開時整頁鎖住捲動，避免手勢在 iOS 上被下層頁面接走，出現「拖到一半整頁跟著滑」。</p>
-      </article>
-      <article>
-        <p class="meta-label">02 · 上線</p>
-        <p>自訂網域 melu-fm.com，部署與網域分開管理，讓它有一個真正屬於自己的位置，而不是一串 demo 網址。</p>
-      </article>
-      <article>
-        <p class="meta-label">03 · 手機上的減法</p>
-        <p>手機版不是桌機的縮小版：只留聊天、播放與佇列這條主線；連黑膠的唱臂與紋理細節也一併收斂，把餘裕留給流暢度。</p>
-      </article>
     </div>
   </div>
 </section>
@@ -896,7 +844,7 @@
         <p class="meta-label">02 · 可信靠架構</p>
         <h3>與其期待模型不出錯，不如讓它沒有出錯的餘地</h3>
         <p>
-          歌曲一律來自真實目錄、由架構保證不可捏造（見 Under the Hood）。安全網也是同一個思路：不押注在模型的判斷上，而是讓角色設定、前端與伺服器三層各自獨立把關。</p>
+          播放的歌一律來自 Apple Music 曲庫，由架構把關（見 Under the Hood）。安全網也是同一個思路：不押注在模型的判斷上，而是讓伺服器、前端與角色設定三層各自獨立把關。</p>
         <p class="paragraph-spaced">
           反覆調整提示詞只能讓它「比較不容易錯」；把規則做進系統，它才是真的不能錯。</p>
       </article>
@@ -927,7 +875,7 @@
 
     <h2>最前面的流失點</h2>
 
-    <p>上線七週有 44 位使用者產生實際行為，但六成的人開了帳號後就沒進到第一次對話——這個流失點比我預期的更前面。下一步想找幾位真的用下去的人訪談，也想弄懂那六成卡在哪。</p>
+    <p>截至 2026 年 9 月，有 46 位使用者產生實際行為；也有一部分人開了帳號，卻沒有開始對話。早期的紀錄有漏，實際比例還不能確定，但這個流失點比我預期的更前面。下一步想找幾位真的用下去的人訪談，也想弄懂沒開口的人卡在哪。</p>
   </div>
 </section>
 

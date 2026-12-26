@@ -1,10 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- MELU favicon：深森林底＋天線訊號燈 -->
+  <!-- MELU favicon：深森林底＋梅露的頭與天線（小尺寸簡化版；apple-icon.js 也用這個檔） -->
+  <defs>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#83b097"/>
+      <stop offset=".5" stop-color="#547b66"/>
+      <stop offset="1" stop-color="#3a5849"/>
+    </linearGradient>
+  </defs>
   <rect width="64" height="64" rx="14" fill="#0b1712"/>
-  <line x1="32" y1="34" x2="32" y2="18" stroke="#22352a" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="32" cy="14" r="6" fill="#7fe0b0"/>
-  <circle cx="32" cy="14" r="11" fill="none" stroke="#7fe0b0" stroke-width="1.6" opacity="0.4"/>
-  <rect x="18" y="34" width="28" height="18" rx="8" fill="#22352a"/>
-  <rect x="24" y="39" width="5" height="8" rx="2.5" fill="#e9edc9"/>
-  <rect x="35" y="39" width="5" height="8" rx="2.5" fill="#e9edc9"/>
+  <g transform="rotate(7 32 27)">
+    <circle cx="32" cy="14" r="7.6" fill="none" stroke="#93f2c8" stroke-width="3"/>
+    <path d="M32 28V14" stroke="#547b66" stroke-width="3"/>
+    <circle cx="32" cy="14" r="3.4" fill="#93f2c8"/>
+  </g>
+  <path d="M32 25.5C48.5 25.5 57 30.5 57 41.5C57 53 48.5 57.5 32 57.5C15.5 57.5 7 53 7 41.5C7 30.5 15.5 25.5 32 25.5Z" fill="url(#s)"/>
+  <path d="M32 31.5C45.5 31.5 51.5 34 51.5 42.5C51.5 51 45.5 53.5 32 53.5C18.5 53.5 12.5 51 12.5 42.5C12.5 34 18.5 31.5 32 31.5Z" fill="#0a1310"/>
+  <rect x="20.5" y="36.5" width="7" height="12" rx="3.5" fill="#e9edc9"/>
+  <rect x="36.5" y="36.5" width="7" height="12" rx="3.5" fill="#e9edc9"/>
 </svg>

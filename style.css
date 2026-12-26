@@ -3119,11 +3119,6 @@ body { overflow-x: hidden; }
     max-width: calc(var(--column) + 64px);
   }
 
-  .page-case-wide .case-section .wrap > p,
-  .page-case-wide .contribution-note > p:last-child {
-    max-width: 816px;
-  }
-
   /* three cases side by side; subgrid keeps Finding / Response / Result level */
   .page-case-wide .iteration-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -4543,10 +4538,10 @@ html.footer-in-view .case-toc-widget.is-ready {
   line-height: 1.4;
 }
 
-/* about 42 Chinese characters to a line; pictures keep the full column */
-.page-case-wide .case-section > .wrap > p:not(.case-label),
-.page-case-wide .case-section .contribution-note > p { max-width: 42em; }
-.page-case-wide .case-section :is(.case-image > figcaption, figcaption > span) { max-width: 46.5em; }
+/* reading text runs as wide as the pictures, and fills each line before it turns
+   (text-tail.js already keeps the last few characters together) */
+.page-case-wide .case-section .wrap > p,
+.page-case-wide .case-section .contribution-note > p { max-width: none; text-wrap: wrap; }
 
 @media (max-width: 640px) {
   /* half-width cells on a phone: labels a step smaller so most stay on one line */
