@@ -49,6 +49,8 @@
   .tag.is-off { visibility: hidden; } .tag.is-idle a, .tag.is-idle button { pointer-events: none; }
   .tag > * { opacity: calc(var(--a, 1) * var(--o, 1)); filter: blur(calc((1 - var(--a, 1)) * 5px)); transform: translateY(calc((1 - var(--a, 1)) * 5px)); } .tag.is-sharp > * { filter: none; transform: none; }
   @media (prefers-reduced-motion: reduce) { .tag > * { filter: none; transform: none; } }
+  /* Safari（iPhone 和 Mac）：模糊的字外框會閃出粉紅色細線，這裡只淡入、不模糊 */
+  @supports (-webkit-touch-callout: none) or (background: -webkit-named-image(i)) { .tag > * { filter: none; } }
   .tag [hidden] { display: none; }
   .tag__title { font-family: var(--serif); font-weight: 400; font-size: var(--t); line-height: 1.12; letter-spacing: -.016em; text-wrap: balance; }
   .tag__kind { font-size: var(--k); line-height: 1.5; margin-top: .7em; --o: .7; }
@@ -69,6 +71,8 @@
   [data-room="home"] .tag__kind { font-family: var(--serif); font-size: clamp(20px, 1.45vw, 25px); line-height: 1.3; margin: 0; --o: 1; text-wrap: balance; }
   body:not(.is-below)[data-room="home"] .tag__kind { margin-bottom: -9px; }   /* 沒有連結的那格，改用文字底線對齊 */
   .is-below .tag__line { margin-top: .75em; }
+  .is-below .tag { text-align: center; } .is-below .tag__go { justify-content: center; }      /* 直式：字跟畫面、名字同一條中線 */
+  .is-tall[data-room="home"] .tag__kind { font-size: clamp(17.5px, 4.4vw, 30px); }   /* 跟上面的畫面一樣寬 */
   @media (max-height: 700px) { .is-below .tag { --t: 25px; --l: 14.5px; } .is-below .tag__line { letter-spacing: .02em; } }   /* 很矮的手機：不要碰到下面的 Sound */
 
   .noise { position: absolute; z-index: 20; left: var(--pad); bottom: calc(env(safe-area-inset-bottom) + 14px); min-width: 44px; min-height: 44px; display: flex; align-items: center; gap: 3px; font-size: 13px; opacity: .72; transition: opacity .3s; }
@@ -82,7 +86,7 @@
   .ticks i.is-on { width: 26px; opacity: .95; }
   @media (prefers-reduced-motion: reduce) { .noise[aria-pressed="true"] i { animation: none; transform: scaleY(.7); } }
 </style>
-<link rel="stylesheet" href="exhibit/read.css?v=72">
+<link rel="stylesheet" href="exhibit/read.css?v=73">
 </head>
 <body data-tone="dark" data-room="home">
   <div class="space" id="space" tabindex="0" role="application" aria-label="作品投影在一組白色石膏塊上，站到對的位置才會拼起來。左右方向鍵換下一件並自動對齊，Enter 打開作品。"></div>
@@ -107,6 +111,6 @@
     <p><a style="color:inherit" href="projects.html">Projects</a>　<a style="color:inherit" href="about.html">About</a>　<a style="color:inherit" href="contact.html">Contact</a></p>
   </div>
 </noscript>
-<script type="module" src="exhibit/blocks.js?v=194"></script>
+<script type="module" src="exhibit/blocks.js?v=197"></script>
 </body>
 </html>

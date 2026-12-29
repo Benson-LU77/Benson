@@ -16,7 +16,7 @@ body:not(.is-below).is-reading .space { opacity: .62; cursor: zoom-out; }
 .read::-webkit-scrollbar { display: none; }
 .read[hidden], .read__shut[hidden], .look[hidden] { display: none; }
 .read__page { width: 100%; padding: max(var(--top), 21vh) 0 112px; }
-.read__head { transform-origin: 0 0; will-change: transform; }
+.read__head { transform-origin: 0 0; will-change: transform; } .is-below .read__head { transform-origin: 50% 0; text-align: center; }      /* 直式：標題跟牆上的標籤一樣置中，打開時才接得起來 */
 .read h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 3.3vw, 56px); line-height: 1.1; letter-spacing: -.018em; text-wrap: balance; }
 .read__kind { font-size: 14px; line-height: 1.5; margin-top: 14px; opacity: .72; }
 .read__line { font-family: var(--serif); font-size: clamp(18px, 1.4vw, 22px); line-height: 1.75; letter-spacing: .05em; margin-top: 26px; }
@@ -85,7 +85,7 @@ body:not(.is-below).is-reading .space { opacity: .62; cursor: zoom-out; }
 
 /* 直式：作品留在上面，字從下面疊上來；選單先讓位給關閉 */
 .is-below .read { left: 0; width: 100%; padding: 0; -webkit-mask-image: linear-gradient(transparent 66px, #000 112px, #000 calc(100% - 70px), transparent); mask-image: linear-gradient(transparent 66px, #000 112px, #000 calc(100% - 70px), transparent); }
-.is-below .read__page { width: auto; max-width: 720px; margin: 0 auto; padding: var(--y) var(--x) calc(env(safe-area-inset-bottom) + 92px); }
+.is-below .read__page { width: auto; max-width: 720px; margin: 0 auto; padding: var(--y) clamp(24px, 6vw, 56px) calc(env(safe-area-inset-bottom) + 92px); }
 .is-below .read h1 { font-size: clamp(32px, 5.4vw, 46px); }
 .is-below .read__shut { top: calc(env(safe-area-inset-top) + 18px); }
 .is-below .menu { transition: opacity .4s; } .is-below.is-reading .menu { opacity: 0; pointer-events: none; visibility: hidden; }

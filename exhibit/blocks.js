@@ -3,7 +3,7 @@
 // 影子、彈光、地面倒影和空氣裡的光束都是即時算的；人停下來，畫面會自己慢慢算得更細。
 import * as THREE from "./vendor/three.module.min.js";
 import { ROOMS, MENU } from "./rooms.js?v=5";
-import { createReader } from "./read.js?v=63";
+import { createReader } from "./read.js?v=64";
 import { createTata } from "./tata.js?v=73";
 import { createMelu } from "./melu.js?v=66";
 import { createPal } from "./pal.js?v=74";
@@ -1250,16 +1250,23 @@ function render(ms) {
 // ── 畫面和標籤的位置：標籤固定在作品右邊乾淨的牆上，不壓到作品；不夠寬就放到下方 ──
 let wide = 0.2, close = 0.15;
 const mid = { x: 0, y: 0 }, aside2 = { x: 0, back: 1 };        // aside2：讀說明的時候，作品退到左邊
+// 站在正面看，積木的底邊比畫面的下緣低多少（以畫面一半的高度為 1）；沉進地板的那幾塊不算
+const hang = () => Math.max(...plans.map((k) => Math.max(...[
+  ...k.boxA.slice(0, k.nb).map((b, i) => [i, k.rest[i] - k.boxB[i].y, b.z + Math.abs(k.boxB[i].z * Math.cos(b.w)) + Math.abs(k.boxB[i].x * Math.sin(b.w))]),
+  ...k.cylA.slice(0, k.nc).map((c, i) => [k.nb + i, 0, c.z + c.w]),
+].filter(([i]) => !k.flat?.includes(i)).map(([, y, z]) => ((EYE.y - y) / (EYE.z - z) + RISE) / TAN.y - 1))));
 function frame() {
   const as = W / H, pad = clamp(W * 0.03, 20, 44), card = clamp(W * 0.17, 200, 270), gap = clamp(W * 0.032, 28, 52);
   // 直式：上面留給選單、下面留給文字和聲音開關，螢幕矮的時候畫面縮小一點讓位
-  const HEAD = 62, FOOT = 272, tight = tall && W * 0.88 * (TAN.y / TAN.x) > H - HEAD - FOOT;
-  wide = tight ? (TAN.y * H) / (H - HEAD - FOOT) : tall ? TAN.x / 0.88 / as : Math.max(TAN.y / 0.65, TAN.x / 0.62 / as);
+  // 字從積木最低的那條底邊再往下 16 開始，八格同一個高度，不會壓在積木上；離 Sound 至少留 AIR
+  const HEAD = 62, UNDER = 16, WORDS = 161, AIR = H < 620 ? 18 : 30, SOUND = 43, FOOT = UNDER + WORDS + AIR + SOUND, drop = tall ? hang() : 0;
+  const most = (2 * (H - HEAD - FOOT)) / (2 + drop), tight = tall && W * 0.88 * (TAN.y / TAN.x) > most;      // most：畫面最高可以多高
+  wide = tight ? (TAN.y * H) / most : tall ? TAN.x / 0.88 / as : Math.max(TAN.y / 0.65, TAN.x / 0.62 / as);
   close = Math.min(TAN.y, TAN.x / as) * 0.985;
   const hx = (TAN.x / (wide * as)) * W / 2, hy = (TAN.y / wide) * H / 2, all = hx * 2 + gap + card;
   const beside = !tall && all < W - pad * 2, left = beside ? (W - all) / 2 : W / 2 - hx;
   mid.x = ((left + hx) / W) * 2 - 1;
-  mid.y = tall ? 1 - clamp((H / 2) * 0.77, HEAD + hy, Math.max(HEAD + hy, H - FOOT - hy)) / (H / 2) : beside ? 0.02 : 0.12;
+  mid.y = tall ? 1 - clamp((H / 2) * 0.77, HEAD + hy, Math.max(HEAD + hy, H - FOOT - (1 + drop) * hy)) / (H / 2) : beside ? 0.02 : 0.12;
   // 讀說明：左邊留給作品，右邊是一欄字
   const rw = clamp(W * 0.46, 380, 760), free = W - rw - pad - 72, hr = Math.min(hx, Math.max(150, (free - pad * 0.9 - clamp(W * 0.045, 30, 84)) / 2));
   aside2.back = beside ? hx / hr : 1; aside2.x = beside ? ((pad * 0.9 + hr) / W) * 2 - 1 : mid.x;
@@ -1267,9 +1274,9 @@ function frame() {
   // 投影邊緣是柔的，看得到的畫面大約在 95% 就結束：連結的底線對齊那裡，不是對齊理論上的邊
   const cy = (H / 2) * (1 - mid.y), s = document.body.style;
   document.body.classList.toggle("is-below", !beside);
-  s.setProperty("--x", `${beside ? left + hx * 2 + gap : left}px`);
-  s.setProperty("--w", `${beside ? card : tight ? W - left - pad : hx * 2}px`);
-  s.setProperty("--y", `${beside ? H - (cy + hy * 0.95) + 4 : cy + hy + 26}px`);
+  s.setProperty("--x", `${beside ? left + hx * 2 + gap : pad}px`);
+  s.setProperty("--w", `${beside ? card : W - pad * 2}px`);
+  s.setProperty("--y", `${beside ? H - (cy + hy * 0.95) + 4 : tall ? cy + hy * (1 + drop) + UNDER : cy + hy + 26}px`);
 }
 
 // ── 小標籤、選單 ──

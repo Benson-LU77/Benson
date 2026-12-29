@@ -91,7 +91,8 @@ export function createReader({ tag, onOpen, onClose, onNext, onEnter }) {
 
   // ── 放大、收回：從說明牌原本的位置長出來 ──
   const place = () => { const a = tag.querySelector(".tag__title").getBoundingClientRect(), b = head.firstElementChild.getBoundingClientRect(), fs = (x) => parseFloat(getComputedStyle(x).fontSize);
-    return `translate(${(a.left - b.left).toFixed(1)}px, ${(a.top - b.top).toFixed(1)}px) scale(${(fs(tag.querySelector(".tag__title")) / fs(head.firstElementChild)).toFixed(4)})`; };
+    const x = document.body.classList.contains("is-below") ? a.left + a.width / 2 - b.left - b.width / 2 : a.left - b.left;      // 直式：兩邊都置中，沿著中線放大
+    return `translate(${x.toFixed(1)}px, ${(a.top - b.top).toFixed(1)}px) scale(${(fs(tag.querySelector(".tag__title")) / fs(head.firstElementChild)).toFixed(4)})`; };
   const ease = "cubic-bezier(.22, .8, .24, 1)";
   function open(r, { push = true, instant = false } = {}) {
     if (room || !r?.read) return false;
